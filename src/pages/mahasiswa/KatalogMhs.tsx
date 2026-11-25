@@ -5,6 +5,7 @@ import { FacilityCard } from '../../components/FacilityCard';
 import { PageHeader } from '../../components/PageHeader';
 import { UNITS } from '../../data/seed';
 import { chipClass } from '../../lib/chip';
+import { DEMO_TODAY, formatTanggal } from '../../lib/schedule';
 import { useAppData } from '../../store/useAppData';
 import type { ItemStatus, UnitCode } from '../../types';
 
@@ -16,7 +17,7 @@ const STATUS_OPTIONS: { value: ItemStatus | 'semua'; label: string }[] = [
 ];
 
 export const KatalogMhs: FC = () => {
-    const { facilities } = useAppData();
+    const { facilities, requests } = useAppData();
     const [params, setParams] = useSearchParams();
     const unitParam = params.get('unit') as UnitCode | null;
     const unit: UnitCode = unitParam && UNITS.some((u) => u.code === unitParam) ? unitParam : 'KTI';
@@ -32,6 +33,16 @@ export const KatalogMhs: FC = () => {
         (status === 'semua' || f.status === status) &&
         (!q || `${f.name} ${f.location}`.toLowerCase().includes(q)),
     );
+
+    const estimasi = (facilityId: string, status: ItemStatus) => {
+        if (status !== 'dipinjam') return undefined;
+        const aktif = requests.find((r) => r.facilityId === facilityId && r.stage === 'dipinjam');
+        if (!aktif) return undefined;
+        const jam = aktif.end.replace(':', '.');
+        return aktif.date === DEMO_TODAY
+            ? `Kembali est. hari ini ${jam}`
+            : `Tersedia lagi: ${formatTanggal(aktif.date)} ${jam}`;
+    };
 
     return (
         <div className="flex flex-col gap-4 px-4 pb-6">
@@ -93,7 +104,7 @@ export const KatalogMhs: FC = () => {
 
         <div className="flex flex-col gap-2">
             {hasil.map((f) => (
-            <FacilityCard key={f.id} facility={f} />
+            <FacilityCard key={f.id} facility={f} estimasi={estimasi(f.id, f.status)} />
             ))}
         </div>
         </div>

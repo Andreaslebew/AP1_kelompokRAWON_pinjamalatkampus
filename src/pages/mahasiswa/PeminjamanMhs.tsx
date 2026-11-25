@@ -1,5 +1,5 @@
 import { useState, type FC } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { Card } from '../../components/Card/Card';
 import { LoanTimeline } from '../../components/LoanTimeline';
@@ -13,14 +13,22 @@ type Tab = 'aktif' | 'menunggu';
 
 export const PeminjamanMhs: FC = () => {
     const { facilities, requests } = useAppData();
-    const [tab, setTab] = useState<Tab>('aktif');
-
+    const location = useLocation();
+    const baru = (location.state as { diajukan?: string } | null)?.diajukan;
+    const [tab, setTab] = useState<Tab>(baru ? 'menunggu' : 'aktif');
     const milik = requests.filter((r) => r.requester === MAHASISWA.name);
     const daftar = milik.filter((r) => (tab === 'aktif' ? r.stage === 'dipinjam' : r.stage === 'menunggu'));
 
     return (
         <div className="flex flex-col gap-4 px-4 pb-6">
         <PageHeader title="Peminjaman" />
+        
+        {baru && (
+            <div role="status" className="rounded-lg border border-info bg-info-tint p-4">
+                <p className="text-body font-semibold text-info">Permintaan terkirim</p>
+                <p className="text-caption text-gray-600">Menunggu verifikasi staf. Statusmu tampil di tab Menunggu.</p>
+            </div>
+        )}
 
         <div role="tablist" className="grid grid-cols-2 gap-1 rounded-lg border border-gray-200 bg-white p-1">
             {(['aktif', 'menunggu'] as const).map((t) => (

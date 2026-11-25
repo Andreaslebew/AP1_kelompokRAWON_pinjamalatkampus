@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pinjam-alat-kampus-v1';
+const CACHE_NAME = 'pinjam-alat-kampus-v2';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE_URLS = ['/', '/offline.html', '/manifest.webmanifest', '/favicon.svg'];
 

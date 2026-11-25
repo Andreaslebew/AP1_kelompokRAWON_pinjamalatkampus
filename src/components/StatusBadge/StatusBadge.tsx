@@ -6,7 +6,7 @@ export type StatusKey =
 
 const STYLE: Record<StatusKey, { label: string; text: string; bg: string; dot: string }> = {
     tersedia: { label: 'Tersedia', text: 'text-success', bg: 'bg-success-tint', dot: 'bg-success' },
-    dipinjam: { label: 'Dipinjam', text: 'text-warning', bg: 'bg-warning-tint', dot: 'bg-warning' },
+    dipinjam: { label: 'Sedang dipinjam', text: 'text-warning', bg: 'bg-warning-tint', dot: 'bg-warning' },
     perawatan: { label: 'Perawatan', text: 'text-gray-600', bg: 'bg-gray-100', dot: 'bg-gray-500' },
     menunggu: { label: 'Menunggu', text: 'text-info', bg: 'bg-info-tint', dot: 'bg-info' },
     dikembalikan: { label: 'Dikembalikan', text: 'text-success', bg: 'bg-success-tint', dot: 'bg-success' },

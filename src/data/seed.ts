@@ -13,7 +13,7 @@ export const UNITS: Unit[] = [
 export const FACILITIES: Facility[] = [
     { id: 'lab-b', name: 'Lab B', unit: 'KTI', icon: 'monitor', location: 'Gedung C lantai 3', status: 'tersedia' },
     { id: 'lab-c', name: 'Lab C', unit: 'KTI', icon: 'monitor', location: 'Gedung C lantai 3', status: 'tersedia' },
-    { id: 'lab-f', name: 'Lab F', unit: 'KTI', icon: 'monitor', location: 'Gedung C lantai 3', status: 'tersedia' },
+    { id: 'lab-f', name: 'Lab F', unit: 'KTI', icon: 'monitor', location: 'Gedung C lantai 3', status: 'dipinjam' },
     { id: 'kamera-sony-a6400', name: 'Kamera Sony A6400', unit: 'KTI', icon: 'camera', location: 'Gudang Elektronik KTI', status: 'perawatan' },
     { id: 'proyektor', name: 'Proyektor', unit: 'KTI', icon: 'projector', location: 'Gudang Elektronik KTI', status: 'dipinjam' },
     { id: 'creative-zone-a', name: 'Creative Zone A', unit: 'BAA', icon: 'palette', location: 'Gedung A lantai 2', status: 'tersedia' },
@@ -46,6 +46,11 @@ export const REQUESTS: BookingRequest[] = [
         id: 'r-005', facilityId: 'sport-hall', requester: MAHASISWA.name, nim: MAHASISWA.nim,
         date: '2026-09-18', start: '16:00', end: '18:00', purpose: 'Turnamen futsal',
         stage: 'dikembalikan', diajukan: '15 Sep', catatan: 'Selesai · 18.00 WIB',
+    },
+    {
+    id: 'r-006', facilityId: 'lab-f', requester: 'Devan Aldo Vobiscum', nim: '251-111-016',
+    date: '2026-10-04', start: '08:00', end: '14:00', purpose: 'Praktikum Multimedia',
+    stage: 'dipinjam', diajukan: '4 Okt, 07.30',
     },
 ];
 

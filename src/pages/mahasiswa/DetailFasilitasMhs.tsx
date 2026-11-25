@@ -58,7 +58,7 @@ export const DetailFasilitasMhs: FC = () => {
       setError(hasil.error);
       return;
     }
-    navigate('/mahasiswa/peminjaman');
+    navigate('/mahasiswa/peminjaman', { state: { diajukan: hasil.id } });
   };
 
   return (
