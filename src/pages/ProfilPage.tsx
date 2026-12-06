@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { useState, type FC } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, User } from 'lucide-react';
 import { clearAuthSession, getAuthSession } from '../utils/auth';
@@ -7,6 +7,7 @@ export const ProfilPage: FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const session = getAuthSession();
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const isStaf = location.pathname.startsWith('/staf');
   const namaLengkap = isStaf ? 'STAF SARANA & PRASARANA' : 'ANDREAN SATRIA BAGASKARA';
@@ -63,7 +64,7 @@ export const ProfilPage: FC = () => {
         <div className="flex justify-end px-5 py-4">
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={() => setShowLogoutConfirm(true)}
             className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
           >
             <LogOut className="size-4" aria-hidden />
@@ -71,6 +72,40 @@ export const ProfilPage: FC = () => {
           </button>
         </div>
       </div>
+
+      {showLogoutConfirm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="logout-confirm-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+        >
+          <div className="w-full max-w-[320px] rounded-xl bg-white p-5 shadow-xl">
+            <h2 id="logout-confirm-title" className="text-base font-bold text-gray-900">
+              Yakin ingin keluar?
+            </h2>
+            <p className="mt-1.5 text-sm text-gray-600">
+              Anda perlu masuk kembali untuk mengakses akun Anda.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="cursor-pointer rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-200"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+              >
+                Ya, Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

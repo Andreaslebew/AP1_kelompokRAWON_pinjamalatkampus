@@ -47,7 +47,7 @@ describe('ProfilPage', () => {
     expect(screen.getByText('staf@ubhinus.ac.id')).toBeInTheDocument();
   });
 
-  it('menghapus sesi dan mengarahkan ke /login saat tombol Keluar diklik', async () => {
+  it('menampilkan konfirmasi sebelum keluar dan batal menutup dialog', async () => {
     const user = userEvent.setup();
     localStorage.setItem(
       AUTH_STORAGE_KEY,
@@ -55,6 +55,23 @@ describe('ProfilPage', () => {
     );
     renderProfil('/mahasiswa/profil');
     await user.click(screen.getByRole('button', { name: /Keluar/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByText('Yakin ingin keluar?')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Batal' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(localStorage.getItem(AUTH_STORAGE_KEY)).not.toBeNull();
+  });
+
+  it('menghapus sesi dan mengarahkan ke /login saat konfirmasi Ya, Keluar diklik', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa' }),
+    );
+    renderProfil('/mahasiswa/profil');
+    await user.click(screen.getByRole('button', { name: /Keluar/i }));
+    await user.click(screen.getByRole('button', { name: 'Ya, Keluar' }));
     expect(localStorage.getItem(AUTH_STORAGE_KEY)).toBeNull();
     expect(screen.getByText('Halaman Login Target')).toBeInTheDocument();
   });
