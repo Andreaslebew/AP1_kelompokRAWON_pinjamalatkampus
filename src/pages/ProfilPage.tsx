@@ -18,7 +18,7 @@ export const ProfilPage: FC = () => {
       ? session.email
       : isStaf
         ? 'staf@ubhinus.ac.id'
-        : 'mahasiswa@mhs.ubhinus.ac.id';
+        : '251111012@mhs.ubhinus.ac.id';
 
   const handleLogout = () => {
     clearAuthSession();
