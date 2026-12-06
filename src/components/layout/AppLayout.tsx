@@ -4,6 +4,7 @@ import {
     Box, Building2, ClipboardList, History, Home, Inbox, LayoutDashboard, LayoutGrid, LogOut, Undo2,
     type LucideIcon,
 } from 'lucide-react';
+import logoUbhinus from '../../assets/logo-ubhinus.png';
 import { clearAuthSession } from '../../utils/auth';
 
 interface NavItem {
@@ -41,9 +42,16 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
         <div className="min-h-screen bg-gray-200">
         <div className="relative mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-gray-100 shadow-sm">
             <div className="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5">
-            <span className="text-caption font-semibold text-gray-700">
-                {isStaf ? 'Portal Staf' : 'Portal Mahasiswa'}
-            </span>
+            <div className="flex items-center gap-2.5">
+                <img
+                    src={logoUbhinus}
+                    alt="UBHINUS - Universitas Bhinneka Nusantara d.h STIKI"
+                    className="h-7 w-auto object-contain"
+                />
+                <span className="text-caption font-semibold text-gray-600">
+                    {isStaf ? '· Staf' : '· Mahasiswa'}
+                </span>
+            </div>
             <Link
                 to="/login"
                 onClick={clearAuthSession}

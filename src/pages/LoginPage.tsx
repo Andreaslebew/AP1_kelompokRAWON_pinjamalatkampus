@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Lock, Unlock } from 'lucide-react';
+import logoUbhinus from '../assets/logo-ubhinus.png';
 import { AUTH_STORAGE_KEY, detectRoleFromEmail, type AuthSession } from '../utils/auth';
 
 export const LoginPage: React.FC = () => {
@@ -47,22 +48,11 @@ export const LoginPage: React.FC = () => {
         <div className="w-full bg-white rounded-xl shadow-md border border-slate-200 border-t-4 border-t-[#0d6efd] overflow-hidden">
           {/* Header Logo & Judul */}
           <div className="px-6 pt-7 pb-5 border-b border-slate-100 text-center">
-            <div className="inline-flex flex-col items-start mx-auto">
-              <div className="flex items-center gap-2.5">
-                <span className="text-3xl font-extrabold tracking-tight text-[#1e3a8a] leading-none">
-                  UBHINUS
-                </span>
-                <div className="h-8 w-px bg-[#1e3a8a]" aria-hidden="true" />
-                <div className="text-left text-[10px] font-medium text-[#1e3a8a] leading-tight tracking-wide">
-                  <div>UNIVERSITAS</div>
-                  <div>BHINNEKA</div>
-                  <div>NUSANTARA</div>
-                </div>
-              </div>
-              <span className="text-xs font-extrabold text-[#1e3a8a] mt-1 tracking-tight">
-                d.h STIKI
-              </span>
-            </div>
+            <img
+              src={logoUbhinus}
+              alt="UBHINUS - Universitas Bhinneka Nusantara d.h STIKI"
+              className="mx-auto h-16 w-auto object-contain"
+            />
 
             <h1 className="mt-4 text-xs font-bold tracking-wide text-slate-900 uppercase">
               PEMINJAMAN SARANA DAN PRASARANA

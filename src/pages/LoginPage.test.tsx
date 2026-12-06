@@ -23,7 +23,7 @@ describe('LoginPage', () => {
 
   it('menampilkan elemen halaman login sesuai desain', () => {
     renderLogin();
-    expect(screen.getByText('UBHINUS')).toBeInTheDocument();
+    expect(screen.getByAltText(/UBHINUS/i)).toBeInTheDocument();
     expect(screen.getByText('PEMINJAMAN SARANA DAN PRASARANA')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Halaman Login' })).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
