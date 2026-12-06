@@ -17,7 +17,7 @@ export const BerandaMhs: FC = () => {
     return (
         <div className="flex flex-col gap-6 px-4 pb-6">
         <PageHeader
-            title={`${greeting()}, ${firstName(MAHASISWA.name)}`}
+            title={`${greeting()}, ${firstName(MAHASISWA.name).toUpperCase()}`}
             subtitle="Apa yang ingin kamu pinjam?"
         />
 
