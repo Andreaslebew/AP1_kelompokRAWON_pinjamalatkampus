@@ -26,6 +26,7 @@ describe('routing', () => {
   });
 
   it.each([
+    ['/login', /Halaman Login/],
     ['/mahasiswa/beranda', /Apa yang ingin kamu pinjam/],
     ['/mahasiswa/katalog', /Fasilitas dan barang ditemukan|Tidak ada fasilitas/],
     ['/mahasiswa/fasilitas/a-1-2', /Jadwal peminjaman/],

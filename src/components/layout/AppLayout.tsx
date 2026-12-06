@@ -1,9 +1,10 @@
 import type { FC, ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-    Box, Building2, ClipboardList, History, Home, Inbox, LayoutDashboard, LayoutGrid, Undo2,
+    Box, Building2, ClipboardList, History, Home, Inbox, LayoutDashboard, LayoutGrid, LogOut, Undo2,
     type LucideIcon,
 } from 'lucide-react';
+import { clearAuthSession } from '../../utils/auth';
 
 interface NavItem {
     to: string;
@@ -40,6 +41,11 @@ const roleLink = (to: string, label: string, active: boolean) => (
 
 export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
     const { pathname } = useLocation();
+
+    if (pathname === '/login') {
+        return <>{children}</>;
+    }
+
     const isStaf = pathname.startsWith('/staf');
     const nav = isStaf ? STAF_NAV : MAHASISWA_NAV;
 
@@ -47,11 +53,19 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
         <div className="min-h-screen bg-gray-200">
         <div className="relative mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-gray-100 shadow-sm">
             {/* Pemilih peran untuk prototipe (sesuai proposal: peran dipilih lewat header) */}
-            <div className="sticky top-0 z-40 border-b border-gray-200 bg-white px-4 py-2">
-            <div role="group" aria-label="Pilih peran (prototipe)" className="flex gap-1 rounded-lg bg-gray-100 p-1">
+            <div className="sticky top-0 z-40 flex items-center gap-2 border-b border-gray-200 bg-white px-4 py-2">
+            <div role="group" aria-label="Pilih peran (prototipe)" className="flex flex-1 gap-1 rounded-lg bg-gray-100 p-1">
                 {roleLink('/mahasiswa/beranda', 'Mahasiswa', !isStaf)}
                 {roleLink('/staf/dashboard', 'Staf', isStaf)}
             </div>
+            <Link
+                to="/login"
+                onClick={clearAuthSession}
+                aria-label="Keluar ke halaman login"
+                className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
+            >
+                <LogOut className="size-4" aria-hidden />
+            </Link>
             </div>
 
             <main className="flex-1 pb-24 pt-2">{children}</main>

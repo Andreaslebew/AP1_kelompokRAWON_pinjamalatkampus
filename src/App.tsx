@@ -3,6 +3,9 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
 import { AppDataProvider } from './store/AppDataProvider';
 
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })),
+);
 const BerandaMhs = lazy(() =>
   import('./pages/mahasiswa/BerandaMhs').then((m) => ({ default: m.BerandaMhs })),
 );
@@ -51,6 +54,7 @@ export const App: FC = () => (
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<Navigate to="/mahasiswa/beranda" replace />} />
+          <Route path="/login" element={<LoginPage />} />
 
           <Route path="/mahasiswa/beranda" element={<BerandaMhs />} />
           <Route path="/mahasiswa/katalog" element={<KatalogMhs />} />
