@@ -5,6 +5,7 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 import logoUbhinus from '../../assets/logo-ubhinus.png';
+import { PhoneFrame } from './PhoneFrame';
 
 interface NavItem {
     to: string;
@@ -38,9 +39,8 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
     const nav = isStaf ? STAF_NAV : MAHASISWA_NAV;
 
     return (
-        <div className="min-h-screen bg-gray-200">
-        <div className="relative mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-gray-100 shadow-sm">
-            <div className="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5">
+        <PhoneFrame>
+            <div className="sticky top-0 z-40 flex shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5">
             <img
                 src={logoUbhinus}
                 alt="UBHINUS - Universitas Bhinneka Nusantara d.h STIKI"
@@ -60,28 +60,37 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
             </Link>
             </div>
 
-            <main className="flex-1 pb-24 pt-2">{children}</main>
+            <main className="flex-1 overflow-y-auto pb-6 pt-2">{children}</main>
 
             <nav
             aria-label="Navigasi utama"
-            className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full max-w-[420px] -translate-x-1/2 border-t border-gray-200 bg-white px-2" 
+            className="flex h-16 shrink-0 border-t border-gray-200 bg-white px-2" 
             >
             {nav.map((item) => (
                 <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                    `flex flex-1 flex-col items-center justify-center gap-1 rounded-lg text-caption font-medium transition-colors ${
-                    isActive ? 'bg-primary-tint text-primary' : 'text-gray-500 hover:text-gray-800'
+                    `relative flex flex-1 flex-col items-center justify-center gap-1 text-caption font-medium transition-colors ${
+                    isActive ? 'text-primary' : 'text-gray-500 hover:text-gray-800'
                     }`
                 }
                 >
-                <item.icon className="size-6" aria-hidden />
-                {item.label}
+                {({ isActive }) => (
+                    <>
+                        <item.icon className="size-5" aria-hidden />
+                        <span>{item.label}</span>
+                        {isActive && (
+                            <span
+                                aria-hidden="true"
+                                className="absolute bottom-1 h-0.5 w-8 rounded-full bg-primary"
+                            />
+                        )}
+                    </>
+                )}
                 </NavLink>
             ))}
             </nav>
-        </div>
-        </div>
+        </PhoneFrame>
     );
 };

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Lock, Unlock } from 'lucide-react';
 import logoUbhinus from '../assets/logo-ubhinus.png';
+import { PhoneFrame } from '../components/layout/PhoneFrame';
 import { AUTH_STORAGE_KEY, detectRoleFromEmail, type AuthSession } from '../utils/auth';
 
 export const LoginPage: React.FC = () => {
@@ -43,8 +44,8 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-200">
-      <div className="mx-auto flex min-h-screen w-full max-w-[420px] items-center justify-center bg-gray-100 px-4 shadow-sm">
+    <PhoneFrame>
+      <div className="flex flex-1 items-center justify-center px-4 py-6">
         <div className="w-full bg-white rounded-xl shadow-md border border-slate-200 border-t-4 border-t-[#0d6efd] overflow-hidden">
           {/* Header Logo & Judul */}
           <div className="px-6 pt-7 pb-5 border-b border-slate-100 text-center">
@@ -132,6 +133,6 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </PhoneFrame>
   );
 };
