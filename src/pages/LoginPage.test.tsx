@@ -26,9 +26,7 @@ describe('LoginPage', () => {
     expect(screen.getByText('UBHINUS')).toBeInTheDocument();
     expect(screen.getByText('PEMINJAMAN SARANA DAN PRASARANA')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Halaman Login' })).toBeInTheDocument();
-    expect(
-      screen.getByPlaceholderText('Email (@mhs.ubhinus.ac.id / @ubhinus.ac.id)'),
-    ).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Kata sandi')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Masuk' })).toBeInTheDocument();
   });
@@ -44,7 +42,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(
-      screen.getByPlaceholderText('Email (@mhs.ubhinus.ac.id / @ubhinus.ac.id)'),
+      screen.getByPlaceholderText('Email'),
       'user@gmail.com',
     );
     await user.type(screen.getByPlaceholderText('Kata sandi'), 'rahasia123');
@@ -58,7 +56,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(
-      screen.getByPlaceholderText('Email (@mhs.ubhinus.ac.id / @ubhinus.ac.id)'),
+      screen.getByPlaceholderText('Email'),
       'andrean@mhs.ubhinus.ac.id',
     );
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
@@ -69,7 +67,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(
-      screen.getByPlaceholderText('Email (@mhs.ubhinus.ac.id / @ubhinus.ac.id)'),
+      screen.getByPlaceholderText('Email'),
       'andrean@mhs.ubhinus.ac.id',
     );
     await user.type(screen.getByPlaceholderText('Kata sandi'), 'password123');
@@ -81,7 +79,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(
-      screen.getByPlaceholderText('Email (@mhs.ubhinus.ac.id / @ubhinus.ac.id)'),
+      screen.getByPlaceholderText('Email'),
       'admin.baa@ubhinus.ac.id',
     );
     await user.type(screen.getByPlaceholderText('Kata sandi'), 'password123');
