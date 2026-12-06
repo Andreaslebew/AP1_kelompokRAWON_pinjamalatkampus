@@ -1,7 +1,6 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, CircleCheck, CirclePlus, Clock, FileText, ScanLine, TriangleAlert, Undo2 } from 'lucide-react';
-import { BellButton } from '../../components/BellButton';
 import { Card } from '../../components/Card/Card';
 import { IconTile } from '../../components/IconTile';
 import { PageHeader } from '../../components/PageHeader';
@@ -38,7 +37,6 @@ export const DashboardStaf: FC = () => {
         <PageHeader
             title={`${greeting()}, ${firstName(STAF.name)}`}
             subtitle={formatTanggalPanjang(DEMO_TODAY)}
-            action={<BellButton to="/staf/permintaan" count={menunggu.length} />}
         />
 
         <div>

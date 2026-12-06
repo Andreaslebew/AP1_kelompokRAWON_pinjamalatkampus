@@ -2,7 +2,6 @@ import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, CircleHelp, Search } from 'lucide-react';
 import { Card } from '../../components/Card/Card';
-import { BellButton } from '../../components/BellButton';
 import { FacilityIcon, UnitIcon } from '../../components/FacilityIcon';
 import { IconTile } from '../../components/IconTile';
 import { PageHeader } from '../../components/PageHeader';
@@ -12,16 +11,14 @@ import { DEMO_TODAY, firstName, formatJam, formatTanggal, greeting, isLate, sisa
 import { useAppData } from '../../store/useAppData';
 
 export const BerandaMhs: FC = () => {
-    const { facilities, requests, notifications } = useAppData();
+    const { facilities, requests } = useAppData();
     const aktif = requests.filter((r) => r.requester === MAHASISWA.name && r.stage === 'dipinjam');
-    const belumDibaca = notifications.filter((n) => !n.read).length;
 
     return (
         <div className="flex flex-col gap-6 px-4 pb-6">
         <PageHeader
             title={`${greeting()}, ${firstName(MAHASISWA.name)}`}
             subtitle="Apa yang ingin kamu pinjam?"
-            action={<BellButton to="/mahasiswa/riwayat" count={belumDibaca} />}
         />
 
         <Link
