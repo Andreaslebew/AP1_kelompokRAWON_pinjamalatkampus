@@ -10,15 +10,24 @@ export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
+    setEmailError(null);
+    setPasswordError(null);
 
     const trimmedInput = email.trim().toLowerCase();
-    if (!trimmedInput) {
-      setError('Email wajib diisi.');
+    const hasPassword = Boolean(password.trim());
+
+    if (!trimmedInput || !hasPassword) {
+      if (!trimmedInput) {
+        setEmailError('Email belum diisi.');
+      }
+      if (!hasPassword) {
+        setPasswordError('Password belum diisi.');
+      }
       return;
     }
 
@@ -26,18 +35,8 @@ export const LoginPage: React.FC = () => {
       trimmedInput === '251111012' ? '251111012@mhs.ubhinus.ac.id' : trimmedInput;
 
     const role = detectRoleFromEmail(trimmedEmail);
-    if (!role) {
-      setError('Gunakan email @mhs.ubhinus.ac.id untuk mahasiswa atau @ubhinus.ac.id untuk staf.');
-      return;
-    }
-
-    if (!password.trim()) {
-      setError('Kata sandi wajib diisi.');
-      return;
-    }
-
-    if (trimmedEmail === '251111012@mhs.ubhinus.ac.id' && password !== '123') {
-      setError('Kata sandi salah.');
+    if (!role || (trimmedEmail === '251111012@mhs.ubhinus.ac.id' && password !== '123')) {
+      setPasswordError('Email atau password salah.');
       return;
     }
 
@@ -72,48 +71,66 @@ export const LoginPage: React.FC = () => {
           <div className="px-6 py-6">
             <h2 className="text-base font-bold text-slate-900 text-center mb-5">Halaman Login</h2>
 
-            {error && (
-              <div
-                role="alert"
-                className="mb-4 rounded-md bg-red-50 border border-red-200 px-3.5 py-2.5 text-sm text-red-700"
-              >
-                {error}
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div>
                 <label htmlFor="login-email" className="sr-only">
                   Email
                 </label>
-                <div className="flex items-stretch border border-slate-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white">
+                <div
+                  className={`flex items-stretch border rounded-md overflow-hidden focus-within:ring-2 bg-white ${
+                    emailError
+                      ? 'border-red-500 focus-within:ring-red-200 focus-within:border-red-500'
+                      : 'border-slate-300 focus-within:ring-blue-500 focus-within:border-blue-500'
+                  }`}
+                >
                   <input
                     id="login-email"
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (emailError) setEmailError(null);
+                    }}
                     placeholder="Email"
                     autoComplete="email"
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'login-email-error' : undefined}
                     className="w-full px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                   <div className="bg-slate-50 border-l border-slate-300 px-3.5 flex items-center justify-center text-slate-500">
                     <User className="w-4 h-4" aria-hidden="true" />
                   </div>
                 </div>
+                {emailError && (
+                  <p id="login-email-error" role="alert" className="mt-1.5 text-xs text-red-600">
+                    {emailError}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label htmlFor="login-password" className="sr-only">
                   Kata sandi
                 </label>
-                <div className="flex items-stretch border border-slate-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white">
+                <div
+                  className={`flex items-stretch border rounded-md overflow-hidden focus-within:ring-2 bg-white ${
+                    passwordError
+                      ? 'border-red-500 focus-within:ring-red-200 focus-within:border-red-500'
+                      : 'border-slate-300 focus-within:ring-blue-500 focus-within:border-blue-500'
+                  }`}
+                >
                   <input
                     id="login-password"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (passwordError) setPasswordError(null);
+                    }}
                     placeholder="Kata sandi"
                     autoComplete="current-password"
+                    aria-invalid={Boolean(passwordError)}
+                    aria-describedby={passwordError ? 'login-password-error' : undefined}
                     className="w-full px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
                   />
                   <button
@@ -129,6 +146,11 @@ export const LoginPage: React.FC = () => {
                     )}
                   </button>
                 </div>
+                {passwordError && (
+                  <p id="login-password-error" role="alert" className="mt-1.5 text-xs text-red-600">
+                    {passwordError}
+                  </p>
+                )}
               </div>
 
               <button

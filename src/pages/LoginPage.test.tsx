@@ -31,25 +31,23 @@ describe('LoginPage', () => {
     expect(screen.getByRole('button', { name: 'Masuk' })).toBeInTheDocument();
   });
 
-  it('menampilkan pesan error jika email kosong', async () => {
+  it('menampilkan pesan error di bawah masing-masing kolom jika email dan password belum diisi', async () => {
     const user = userEvent.setup();
     renderLogin();
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('Email wajib diisi.');
+    const alerts = screen.getAllByRole('alert');
+    expect(alerts).toHaveLength(2);
+    expect(alerts[0]).toHaveTextContent('Email belum diisi.');
+    expect(alerts[1]).toHaveTextContent('Password belum diisi.');
   });
 
   it('menampilkan pesan error jika domain email bukan mahasiswa atau staf', async () => {
     const user = userEvent.setup();
     renderLogin();
-    await user.type(
-      screen.getByPlaceholderText('Email'),
-      'user@gmail.com',
-    );
+    await user.type(screen.getByPlaceholderText('Email'), 'user@gmail.com');
     await user.type(screen.getByPlaceholderText('Kata sandi'), 'rahasia123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Gunakan email @mhs.ubhinus.ac.id untuk mahasiswa atau @ubhinus.ac.id untuk staf.',
-    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Email atau password salah.');
   });
 
   it('menampilkan pesan error jika kata sandi kosong', async () => {
@@ -57,7 +55,7 @@ describe('LoginPage', () => {
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('Kata sandi wajib diisi.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Password belum diisi.');
   });
 
   it('menampilkan pesan error jika kata sandi akun 251111012 salah', async () => {
@@ -66,7 +64,7 @@ describe('LoginPage', () => {
     await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
     await user.type(screen.getByPlaceholderText('Kata sandi'), 'salah');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('Kata sandi salah.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Email atau password salah.');
   });
 
   it('mengarahkan mahasiswa (251111012@mhs.ubhinus.ac.id) ke beranda mahasiswa', async () => {

@@ -23,6 +23,7 @@ export const DetailFasilitasMhs: FC = () => {
     purpose: '',
   });
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, string>>>({});
 
   const facility = facilities.find((f) => f.id === id);
 
@@ -48,11 +49,34 @@ export const DetailFasilitasMhs: FC = () => {
 
   const ubah = (key: keyof FormState) => (e: ChangeEvent<HTMLInputElement>) => {
     setError(null);
+    setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const nextErrors: Partial<Record<keyof FormState, string>> = {};
+    if (!form.date.trim()) {
+      nextErrors.date = 'Tanggal belum diisi.';
+    }
+    if (!form.start.trim()) {
+      nextErrors.start = 'Jam mulai belum diisi.';
+    }
+    if (!form.end.trim()) {
+      nextErrors.end = 'Jam selesai belum diisi.';
+    } else if (form.start.trim() && form.end <= form.start) {
+      nextErrors.end = 'Jam selesai harus lebih dari jam mulai.';
+    }
+    if (!form.purpose.trim()) {
+      nextErrors.purpose = 'Keperluan belum diisi.';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError(null);
+      return;
+    }
+
     const hasil = submitRequest({ facilityId: facility.id, ...form });
     if (!hasil.ok) {
       setError(hasil.error);
@@ -128,6 +152,7 @@ export const DetailFasilitasMhs: FC = () => {
               min={DEMO_TODAY}
               value={form.date}
               onChange={ubah('date')}
+              error={fieldErrors.date}
               required
               disabled={!bisaDipinjam}
             />
@@ -137,6 +162,7 @@ export const DetailFasilitasMhs: FC = () => {
                 type="time"
                 value={form.start}
                 onChange={ubah('start')}
+                error={fieldErrors.start}
                 required
                 disabled={!bisaDipinjam}
               />
@@ -145,6 +171,7 @@ export const DetailFasilitasMhs: FC = () => {
                 type="time"
                 value={form.end}
                 onChange={ubah('end')}
+                error={fieldErrors.end}
                 required
                 disabled={!bisaDipinjam}
               />
@@ -154,6 +181,7 @@ export const DetailFasilitasMhs: FC = () => {
               placeholder="Contoh: Pemrograman Web I"
               value={form.purpose}
               onChange={ubah('purpose')}
+              error={fieldErrors.purpose}
               disabled={!bisaDipinjam}
             />
             {error && (
