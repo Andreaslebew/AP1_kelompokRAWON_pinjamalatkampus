@@ -24,7 +24,8 @@ describe('ProfilPage', () => {
 
   it('menampilkan profil mahasiswa sesuai desain', () => {
     renderProfil('/mahasiswa/profil');
-    expect(screen.getAllByText('ANDREAN SATRIA BAGASKARA').length).toBe(2);
+    expect(screen.getByRole('heading', { name: 'ANDREAN' })).toBeInTheDocument();
+    expect(screen.getByText('ANDREAN SATRIA BAGASKARA')).toBeInTheDocument();
     expect(screen.getByText('Mahasiswa')).toBeInTheDocument();
     expect(screen.getByText('251111012')).toBeInTheDocument();
     expect(screen.getByText('251111012@mhs.ubhinus.ac.id')).toBeInTheDocument();

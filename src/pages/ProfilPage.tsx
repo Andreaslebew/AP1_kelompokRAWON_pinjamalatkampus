@@ -10,6 +10,7 @@ export const ProfilPage: FC = () => {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const isStaf = location.pathname.startsWith('/staf');
+  const namaPanggilan = isStaf ? 'STAF' : 'ANDREAN';
   const namaLengkap = isStaf ? 'STAF SARANA & PRASARANA' : 'ANDREAN SATRIA BAGASKARA';
   const nomorIndukLabel = isStaf ? 'NIP / ID Staf' : 'NRP';
   const nomorIndukValue = isStaf ? '199004152020' : '251111012';
@@ -35,7 +36,7 @@ export const ProfilPage: FC = () => {
             <User className="size-6" aria-hidden />
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-base font-bold text-gray-900">{namaLengkap}</h1>
+            <h1 className="truncate text-base font-bold text-gray-900">{namaPanggilan}</h1>
             <span className="mt-1 inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-600">
               {roleLabel}
             </span>
