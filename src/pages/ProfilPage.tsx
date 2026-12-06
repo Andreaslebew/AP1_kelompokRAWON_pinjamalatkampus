@@ -9,9 +9,9 @@ export const ProfilPage: FC = () => {
   const session = getAuthSession();
 
   const isStaf = location.pathname.startsWith('/staf');
-  const namaLengkap = isStaf ? 'STAF SARANA & PRASARANA' : "JOVAN NI'AM FAIRUZ ZAKY";
+  const namaLengkap = isStaf ? 'STAF SARANA & PRASARANA' : 'ANDREAN SATRIA BAGASKARA';
   const nomorIndukLabel = isStaf ? 'NIP / ID Staf' : 'NRP';
-  const nomorIndukValue = isStaf ? '199004152020' : '251111015';
+  const nomorIndukValue = isStaf ? '199004152020' : '251111012';
   const roleLabel = isStaf ? 'Staf' : 'Mahasiswa';
   const emailKampus =
     session && session.role === (isStaf ? 'staf' : 'mahasiswa')

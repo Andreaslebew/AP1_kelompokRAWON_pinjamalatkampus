@@ -24,9 +24,9 @@ describe('ProfilPage', () => {
 
   it('menampilkan profil mahasiswa sesuai desain', () => {
     renderProfil('/mahasiswa/profil');
-    expect(screen.getAllByText("JOVAN NI'AM FAIRUZ ZAKY").length).toBe(2);
+    expect(screen.getAllByText('ANDREAN SATRIA BAGASKARA').length).toBe(2);
     expect(screen.getByText('Mahasiswa')).toBeInTheDocument();
-    expect(screen.getByText('251111015')).toBeInTheDocument();
+    expect(screen.getByText('251111012')).toBeInTheDocument();
     expect(screen.getByText('mahasiswa@mhs.ubhinus.ac.id')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Keluar/i })).toBeInTheDocument();
   });
