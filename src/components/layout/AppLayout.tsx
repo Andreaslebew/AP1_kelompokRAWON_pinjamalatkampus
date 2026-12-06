@@ -27,18 +27,6 @@ const STAF_NAV: NavItem[] = [
     { to: '/staf/barang', label: 'Barang', icon: Box },
 ];
 
-const roleLink = (to: string, label: string, active: boolean) => (
-    <Link
-        to={to}
-        aria-current={active ? 'page' : undefined}
-        className={`flex-1 rounded-md px-3 py-1.5 text-center text-caption font-semibold transition-colors ${
-        active ? 'bg-primary text-white' : 'text-gray-600 hover:bg-gray-200'
-        }`}
-    >
-        {label}
-    </Link>
-);
-
 export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
     const { pathname } = useLocation();
 
@@ -52,19 +40,18 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
     return (
         <div className="min-h-screen bg-gray-200">
         <div className="relative mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-gray-100 shadow-sm">
-            {/* Pemilih peran untuk prototipe (sesuai proposal: peran dipilih lewat header) */}
-            <div className="sticky top-0 z-40 flex items-center gap-2 border-b border-gray-200 bg-white px-4 py-2">
-            <div role="group" aria-label="Pilih peran (prototipe)" className="flex flex-1 gap-1 rounded-lg bg-gray-100 p-1">
-                {roleLink('/mahasiswa/beranda', 'Mahasiswa', !isStaf)}
-                {roleLink('/staf/dashboard', 'Staf', isStaf)}
-            </div>
+            <div className="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5">
+            <span className="text-caption font-semibold text-gray-700">
+                {isStaf ? 'Portal Staf' : 'Portal Mahasiswa'}
+            </span>
             <Link
                 to="/login"
                 onClick={clearAuthSession}
                 aria-label="Keluar ke halaman login"
-                className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-caption font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
             >
                 <LogOut className="size-4" aria-hidden />
+                Keluar
             </Link>
             </div>
 
