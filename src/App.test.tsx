@@ -7,6 +7,7 @@ const teksNotFound = /404 - Halaman Tidak Ditemukan/
 
 const ruteSah = [
   '/',
+  '/login',
   '/mahasiswa/beranda',
   '/mahasiswa/katalog',
   '/mahasiswa/fasilitas/1',

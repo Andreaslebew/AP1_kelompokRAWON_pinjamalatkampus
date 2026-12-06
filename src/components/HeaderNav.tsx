@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Package, LayoutDashboard, Search, FileText, Clock, CheckSquare, RotateCcw, Box } from 'lucide-react';
+import { Package, LayoutDashboard, Search, FileText, Clock, CheckSquare, RotateCcw, Box, LogOut } from 'lucide-react';
+import { clearAuthSession } from '../utils/auth';
 
 export const HeaderNav: React.FC = () => {
   const location = useLocation();
@@ -36,6 +37,13 @@ export const HeaderNav: React.FC = () => {
               <Link to="/staf/dashboard" className="px-3 py-2 rounded-md text-sm font-medium bg-indigo-800 text-indigo-100 hover:bg-indigo-900 transition">
                 Switch ke Mode Staf ➔
               </Link>
+              <Link
+                to="/login"
+                onClick={clearAuthSession}
+                className="px-3 py-2 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-600 flex items-center gap-1.5 transition"
+              >
+                <LogOut className="w-4 h-4" /> Keluar
+              </Link>
             </>
           ) : (
             <>
@@ -54,6 +62,13 @@ export const HeaderNav: React.FC = () => {
               <div className="h-6 w-px bg-indigo-400 mx-2"></div>
               <Link to="/mahasiswa/beranda" className="px-3 py-2 rounded-md text-sm font-medium bg-indigo-700 text-white hover:bg-indigo-600 transition">
                 ➔ Switch ke Mahasiswa
+              </Link>
+              <Link
+                to="/login"
+                onClick={clearAuthSession}
+                className="px-3 py-2 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-800 flex items-center gap-1.5 transition"
+              >
+                <LogOut className="w-4 h-4" /> Keluar
               </Link>
             </>
           )}
