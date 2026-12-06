@@ -40,16 +40,16 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
 
     return (
         <PhoneFrame>
-            <div className="sticky top-0 z-40 flex shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5">
+            <div className="sticky top-0 z-40 flex shrink-0 items-center justify-between gap-2 border-b border-gray-200 bg-white px-4 py-2.5">
             <img
                 src={logoUbhinus}
                 alt="UBHINUS - Universitas Bhinneka Nusantara d.h STIKI"
-                className="h-7 w-auto object-contain"
+                className="h-7 w-auto max-w-[65%] object-contain object-left"
             />
             <Link
                 to={isStaf ? '/staf/profil' : '/mahasiswa/profil'}
                 aria-label="Halaman profil"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-caption font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-caption font-medium transition-colors ${
                   pathname.endsWith('/profil')
                     ? 'bg-primary-tint text-primary'
                     : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
@@ -66,22 +66,22 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
 
             <nav
             aria-label="Navigasi utama"
-            className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full -translate-x-1/2 border-t border-gray-200 bg-white px-2 sm:static sm:left-auto sm:translate-x-0 sm:shrink-0" 
+            className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full -translate-x-1/2 border-t border-gray-200 bg-white px-1 sm:static sm:left-auto sm:translate-x-0 sm:shrink-0" 
             >
             {nav.map((item) => (
                 <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                    `relative flex flex-1 flex-col items-center justify-center gap-1 text-caption font-medium transition-colors ${
+                    `relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 text-[11px] font-medium transition-colors ${
                     isActive ? 'text-primary' : 'text-gray-500 hover:text-gray-800'
                     }`
                 }
                 >
                 {({ isActive }) => (
                     <>
-                        <item.icon className="size-5" aria-hidden />
-                        <span>{item.label}</span>
+                        <item.icon className="size-5 shrink-0" aria-hidden />
+                        <span className="max-w-full truncate">{item.label}</span>
                         {isActive && (
                             <span
                                 aria-hidden="true"

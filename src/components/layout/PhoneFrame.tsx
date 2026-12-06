@@ -10,7 +10,7 @@ export const PhoneFrame: FC<PhoneFrameProps> = ({ children, className = 'bg-gray
   return (
     <div className="min-h-screen bg-gray-200 sm:flex sm:items-center sm:justify-center sm:p-4">
       <div
-        className={`relative mx-auto flex min-h-screen w-full flex-col overflow-hidden sm:h-[min(860px,calc(100vh-2rem))] sm:min-h-0 sm:w-auto sm:aspect-[9/19.5] sm:rounded-[40px] sm:border-[10px] sm:border-slate-900 sm:shadow-2xl ${className}`}
+        className={`relative mx-auto flex min-h-screen w-full flex-col overflow-hidden sm:aspect-[9/16] sm:h-[min(860px,calc(100vh-2rem))] sm:min-h-0 sm:w-auto sm:max-w-[min(460px,calc(100vw-2rem))] sm:rounded-[36px] sm:border-[10px] sm:border-slate-900 sm:shadow-2xl ${className}`}
       >
         {/* Status bar ala HP (tampil di layar desktop/tablet dalam bingkai HP) */}
         <div

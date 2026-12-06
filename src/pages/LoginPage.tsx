@@ -45,7 +45,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <PhoneFrame>
-      <div className="flex flex-1 items-center justify-center px-4 py-6">
+      <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="w-full bg-white rounded-xl shadow-md border border-slate-200 border-t-4 border-t-[#0d6efd] overflow-hidden">
           {/* Header Logo & Judul */}
           <div className="px-6 pt-7 pb-5 border-b border-slate-100 text-center">
