@@ -1,0 +1,76 @@
+import type { FC } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { LogOut, User } from 'lucide-react';
+import { clearAuthSession, getAuthSession } from '../utils/auth';
+
+export const ProfilPage: FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const session = getAuthSession();
+
+  const isStaf = location.pathname.startsWith('/staf');
+  const namaLengkap = isStaf ? 'STAF SARANA & PRASARANA' : "JOVAN NI'AM FAIRUZ ZAKY";
+  const nomorIndukLabel = isStaf ? 'NIP / ID Staf' : 'NRP';
+  const nomorIndukValue = isStaf ? '199004152020' : '251111015';
+  const roleLabel = isStaf ? 'Staf' : 'Mahasiswa';
+  const emailKampus =
+    session && session.role === (isStaf ? 'staf' : 'mahasiswa')
+      ? session.email
+      : isStaf
+        ? 'staf@ubhinus.ac.id'
+        : 'mahasiswa@mhs.ubhinus.ac.id';
+
+  const handleLogout = () => {
+    clearAuthSession();
+    navigate('/login');
+  };
+
+  return (
+    <div className="px-4 py-4">
+      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        {/* Header Profil */}
+        <div className="flex items-center gap-4 border-b border-gray-100 p-5">
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+            <User className="size-6" aria-hidden />
+          </div>
+          <div className="min-w-0">
+            <h1 className="truncate text-base font-bold text-gray-900">{namaLengkap}</h1>
+            <span className="mt-1 inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-600">
+              {roleLabel}
+            </span>
+          </div>
+        </div>
+
+        {/* Detail Informasi */}
+        <div className="space-y-4 border-b border-gray-100 p-5">
+          <div>
+            <p className="text-xs text-gray-500">Nama Lengkap</p>
+            <p className="mt-0.5 text-sm font-bold text-gray-900">{namaLengkap}</p>
+          </div>
+
+          <div>
+            <p className="text-xs text-gray-500">{nomorIndukLabel}</p>
+            <p className="mt-0.5 text-sm font-bold text-gray-900">{nomorIndukValue}</p>
+          </div>
+
+          <div>
+            <p className="text-xs text-gray-500">Email Kampus</p>
+            <p className="mt-0.5 break-all text-sm font-bold text-gray-900">{emailKampus}</p>
+          </div>
+        </div>
+
+        {/* Tombol Keluar */}
+        <div className="flex justify-end px-5 py-4">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+          >
+            <LogOut className="size-4" aria-hidden />
+            Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

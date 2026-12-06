@@ -6,6 +6,9 @@ import { AppDataProvider } from './store/AppDataProvider';
 const LoginPage = lazy(() =>
   import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })),
 );
+const ProfilPage = lazy(() =>
+  import('./pages/ProfilPage').then((m) => ({ default: m.ProfilPage })),
+);
 const BerandaMhs = lazy(() =>
   import('./pages/mahasiswa/BerandaMhs').then((m) => ({ default: m.BerandaMhs })),
 );
@@ -61,12 +64,14 @@ export const App: FC = () => (
           <Route path="/mahasiswa/fasilitas/:id" element={<DetailFasilitasMhs />} />
           <Route path="/mahasiswa/peminjaman" element={<PeminjamanMhs />} />
           <Route path="/mahasiswa/riwayat" element={<RiwayatMhs />} />
+          <Route path="/mahasiswa/profil" element={<ProfilPage />} />
 
           <Route path="/staf/dashboard" element={<DashboardStaf />} />
           <Route path="/staf/unit" element={<UnitStaf />} />
           <Route path="/staf/permintaan" element={<PermintaanStaf />} />
           <Route path="/staf/pengembalian" element={<PengembalianStaf />} />
           <Route path="/staf/barang" element={<BarangStaf />} />
+          <Route path="/staf/profil" element={<ProfilPage />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,0 +1,61 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { ProfilPage } from './ProfilPage';
+import { AUTH_STORAGE_KEY } from '../utils/auth';
+
+function renderProfil(path = '/mahasiswa/profil') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/mahasiswa/profil" element={<ProfilPage />} />
+        <Route path="/staf/profil" element={<ProfilPage />} />
+        <Route path="/login" element={<div>Halaman Login Target</div>} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe('ProfilPage', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('menampilkan profil mahasiswa sesuai desain', () => {
+    renderProfil('/mahasiswa/profil');
+    expect(screen.getAllByText("JOVAN NI'AM FAIRUZ ZAKY").length).toBe(2);
+    expect(screen.getByText('Mahasiswa')).toBeInTheDocument();
+    expect(screen.getByText('251111015')).toBeInTheDocument();
+    expect(screen.getByText('mahasiswa@mhs.ubhinus.ac.id')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Keluar/i })).toBeInTheDocument();
+  });
+
+  it('menampilkan email dari sesi login jika tersedia', () => {
+    localStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa' }),
+    );
+    renderProfil('/mahasiswa/profil');
+    expect(screen.getByText('jovan@mhs.ubhinus.ac.id')).toBeInTheDocument();
+  });
+
+  it('menampilkan profil staf pada rute /staf/profil', () => {
+    renderProfil('/staf/profil');
+    expect(screen.getByText('Staf')).toBeInTheDocument();
+    expect(screen.getByText('NIP / ID Staf')).toBeInTheDocument();
+    expect(screen.getByText('staf@ubhinus.ac.id')).toBeInTheDocument();
+  });
+
+  it('menghapus sesi dan mengarahkan ke /login saat tombol Keluar diklik', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa' }),
+    );
+    renderProfil('/mahasiswa/profil');
+    await user.click(screen.getByRole('button', { name: /Keluar/i }));
+    expect(localStorage.getItem(AUTH_STORAGE_KEY)).toBeNull();
+    expect(screen.getByText('Halaman Login Target')).toBeInTheDocument();
+  });
+});

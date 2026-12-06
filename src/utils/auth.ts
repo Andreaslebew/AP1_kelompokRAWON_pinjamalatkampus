@@ -18,6 +18,23 @@ export function detectRoleFromEmail(email: string): UserRole | null {
   return null;
 }
 
+export function getAuthSession(): AuthSession | null {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AuthSession>;
+    if (
+      typeof parsed.email === 'string' &&
+      (parsed.role === 'mahasiswa' || parsed.role === 'staf')
+    ) {
+      return { email: parsed.email, role: parsed.role };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function clearAuthSession(): void {
   localStorage.removeItem(AUTH_STORAGE_KEY);
 }

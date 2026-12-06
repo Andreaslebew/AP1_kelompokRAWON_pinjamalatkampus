@@ -32,11 +32,13 @@ describe('routing', () => {
     ['/mahasiswa/fasilitas/a-1-2', /Jadwal peminjaman/],
     ['/mahasiswa/peminjaman', /Lihat detail|Tidak ada peminjaman aktif|Tidak ada pengajuan/],
     ['/mahasiswa/riwayat', /Riwayat peminjaman/],
+    ['/mahasiswa/profil', /Email Kampus/],
     ['/staf/dashboard', /Perlu Ditinjau/],
     ['/staf/unit', /Unit pengelola dan katalog awal/],
     ['/staf/permintaan', /Tidak ada permintaan|Tolak|Setuju/],
     ['/staf/pengembalian', /Tidak ada barang|Kirim Pengingat|Tandai Dikembalikan/],
     ['/staf/barang', /Tambah Barang/],
+    ['/staf/profil', /Email Kampus/],
   ])('rute %s terbuka dan tidak menampilkan not found', async (path, penanda) => {
     tampilkan(path);
     // findAllByText: aman bila teks muncul lebih dari sekali

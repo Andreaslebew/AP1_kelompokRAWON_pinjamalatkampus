@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-    Box, Building2, ClipboardList, History, Home, Inbox, LayoutDashboard, LayoutGrid, LogOut, Undo2,
+    Box, Building2, ClipboardList, History, Home, Inbox, LayoutDashboard, LayoutGrid, LogOut, Undo2, User,
     type LucideIcon,
 } from 'lucide-react';
 import logoUbhinus from '../../assets/logo-ubhinus.png';
@@ -47,6 +47,19 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
                 alt="UBHINUS - Universitas Bhinneka Nusantara d.h STIKI"
                 className="h-7 w-auto object-contain"
             />
+            <div className="flex items-center gap-1">
+            <Link
+                to={isStaf ? '/staf/profil' : '/mahasiswa/profil'}
+                aria-label="Halaman profil"
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-caption font-medium transition-colors ${
+                  pathname.endsWith('/profil')
+                    ? 'bg-primary-tint text-primary'
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                }`}
+            >
+                <User className="size-4" aria-hidden />
+                Profil
+            </Link>
             <Link
                 to="/login"
                 onClick={clearAuthSession}
@@ -56,6 +69,7 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
                 <LogOut className="size-4" aria-hidden />
                 Keluar
             </Link>
+            </div>
             </div>
 
             <main className="flex-1 pb-24 pt-2">{children}</main>
