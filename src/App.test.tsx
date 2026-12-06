@@ -28,7 +28,7 @@ describe('routing', () => {
   it.each([
     ['/mahasiswa/beranda', /Apa yang ingin kamu pinjam/],
     ['/mahasiswa/katalog', /Fasilitas dan barang ditemukan|Tidak ada fasilitas/],
-    ['/mahasiswa/fasilitas/lab-b', /Jadwal peminjaman/],
+    ['/mahasiswa/fasilitas/a-1-2', /Jadwal peminjaman/],
     ['/mahasiswa/peminjaman', /Lihat detail|Tidak ada peminjaman aktif|Tidak ada pengajuan/],
     ['/mahasiswa/riwayat', /Riwayat peminjaman/],
     ['/staf/dashboard', /Perlu Ditinjau/],
