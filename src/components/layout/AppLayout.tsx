@@ -60,11 +60,13 @@ export const AppLayout: FC<{ children: ReactNode }> = ({ children }) => {
             </Link>
             </div>
 
-            <main className="flex-1 pb-24 pt-2">{children}</main>
+            <main className="flex-1 overflow-y-auto pb-20 pt-2 [scrollbar-width:none] sm:pb-4 [&::-webkit-scrollbar]:hidden">
+                {children}
+            </main>
 
             <nav
             aria-label="Navigasi utama"
-            className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full max-w-[420px] -translate-x-1/2 border-t border-gray-200 bg-white px-2" 
+            className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full -translate-x-1/2 border-t border-gray-200 bg-white px-2 sm:static sm:left-auto sm:translate-x-0 sm:shrink-0" 
             >
             {nav.map((item) => (
                 <NavLink
