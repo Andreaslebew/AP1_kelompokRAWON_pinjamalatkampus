@@ -61,7 +61,7 @@ export const ProfilPage: FC = () => {
         </div>
 
         {/* Tombol Keluar */}
-        <div className="flex justify-end px-5 py-4">
+        <div className="flex justify-start px-5 py-4">
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
