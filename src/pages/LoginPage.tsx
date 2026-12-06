@@ -16,11 +16,14 @@ export const LoginPage: React.FC = () => {
     e.preventDefault();
     setError(null);
 
-    const trimmedEmail = email.trim().toLowerCase();
-    if (!trimmedEmail) {
+    const trimmedInput = email.trim().toLowerCase();
+    if (!trimmedInput) {
       setError('Email wajib diisi.');
       return;
     }
+
+    const trimmedEmail =
+      trimmedInput === '251111012' ? '251111012@mhs.ubhinus.ac.id' : trimmedInput;
 
     const role = detectRoleFromEmail(trimmedEmail);
     if (!role) {
@@ -30,6 +33,11 @@ export const LoginPage: React.FC = () => {
 
     if (!password.trim()) {
       setError('Kata sandi wajib diisi.');
+      return;
+    }
+
+    if (trimmedEmail === '251111012@mhs.ubhinus.ac.id' && password !== '123') {
+      setError('Kata sandi salah.');
       return;
     }
 

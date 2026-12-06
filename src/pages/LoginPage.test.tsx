@@ -55,22 +55,34 @@ describe('LoginPage', () => {
   it('menampilkan pesan error jika kata sandi kosong', async () => {
     const user = userEvent.setup();
     renderLogin();
-    await user.type(
-      screen.getByPlaceholderText('Email'),
-      'andrean@mhs.ubhinus.ac.id',
-    );
+    await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Kata sandi wajib diisi.');
   });
 
-  it('mengarahkan mahasiswa (@mhs.ubhinus.ac.id) ke beranda mahasiswa', async () => {
+  it('menampilkan pesan error jika kata sandi akun 251111012 salah', async () => {
     const user = userEvent.setup();
     renderLogin();
-    await user.type(
-      screen.getByPlaceholderText('Email'),
-      'andrean@mhs.ubhinus.ac.id',
-    );
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'password123');
+    await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
+    await user.type(screen.getByPlaceholderText('Kata sandi'), 'salah');
+    await user.click(screen.getByRole('button', { name: 'Masuk' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Kata sandi salah.');
+  });
+
+  it('mengarahkan mahasiswa (251111012@mhs.ubhinus.ac.id) ke beranda mahasiswa', async () => {
+    const user = userEvent.setup();
+    renderLogin();
+    await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
+    await user.type(screen.getByPlaceholderText('Kata sandi'), '123');
+    await user.click(screen.getByRole('button', { name: 'Masuk' }));
+    expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
+  });
+
+  it('mengarahkan mahasiswa jika memasukkan 251111012 dengan kata sandi 123', async () => {
+    const user = userEvent.setup();
+    renderLogin();
+    await user.type(screen.getByPlaceholderText('Email'), '251111012');
+    await user.type(screen.getByPlaceholderText('Kata sandi'), '123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
   });
