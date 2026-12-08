@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { LoginPage } from './LoginPage';
+import { pasangFetch } from '../test/fakeApi';
 
 function renderLogin() {
   return render(
@@ -19,6 +20,7 @@ function renderLogin() {
 describe('LoginPage', () => {
   beforeEach(() => {
     localStorage.clear();
+    pasangFetch();
   });
 
   it('menampilkan elemen halaman login sesuai desain', () => {

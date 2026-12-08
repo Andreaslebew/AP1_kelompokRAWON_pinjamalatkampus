@@ -1,22 +1,16 @@
 export type UserRole = 'mahasiswa' | 'staf';
 
+/** Sesi tersimpan di browser. Token dipakai untuk setiap panggilan API. */
 export interface AuthSession {
   email: string;
   role: UserRole;
+  token: string;
+  nama: string;
+  nim?: string;
+  unit?: string;
 }
 
 export const AUTH_STORAGE_KEY = 'rawon_auth_session';
-
-export function detectRoleFromEmail(email: string): UserRole | null {
-  const normalized = email.trim().toLowerCase();
-  if (normalized.endsWith('@mhs.ubhinus.ac.id')) {
-    return 'mahasiswa';
-  }
-  if (normalized.endsWith('@ubhinus.ac.id') || normalized.endsWith('@staf.ubhinus.ac.id')) {
-    return 'staf';
-  }
-  return null;
-}
 
 export function getAuthSession(): AuthSession | null {
   try {
@@ -25,9 +19,11 @@ export function getAuthSession(): AuthSession | null {
     const parsed = JSON.parse(raw) as Partial<AuthSession>;
     if (
       typeof parsed.email === 'string' &&
+      typeof parsed.token === 'string' &&
+      typeof parsed.nama === 'string' &&
       (parsed.role === 'mahasiswa' || parsed.role === 'staf')
     ) {
-      return { email: parsed.email, role: parsed.role };
+      return parsed as AuthSession;
     }
     return null;
   } catch {

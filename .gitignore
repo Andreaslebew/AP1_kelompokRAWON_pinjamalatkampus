@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Database & berkas unggahan (dibuat otomatis oleh server)
+server/storage/
+*.db
+*.db-wal
+*.db-shm

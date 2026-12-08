@@ -3,17 +3,16 @@ import { Card } from '../../components/Card/Card';
 import { IconTile } from '../../components/IconTile';
 import { UnitIcon } from '../../components/FacilityIcon';
 import { PageHeader } from '../../components/PageHeader';
-import { UNITS } from '../../data/seed';
 import { useAppData } from '../../store/useAppData';
 
 export const UnitStaf: FC = () => {
-  const { facilities } = useAppData();
+  const { facilities, units } = useAppData();
 
   return (
     <div className="flex flex-col gap-4 px-4 pb-6">
       <PageHeader title="Unit" subtitle="Unit pengelola dan katalog awal" />
 
-      {UNITS.map((u) => {
+      {units.filter((u) => u.kelolaSarana).map((u) => {
         const daftar = facilities.filter((f) => f.unit === u.code);
         return (
           <Card key={u.code} className="flex flex-col gap-3">

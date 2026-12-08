@@ -2,6 +2,7 @@ import { useState, type FC } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, User } from 'lucide-react';
 import { clearAuthSession, getAuthSession } from '../utils/auth';
+import { api } from '../services/api';
 
 export const ProfilPage: FC = () => {
   const location = useLocation();
@@ -23,6 +24,8 @@ export const ProfilPage: FC = () => {
         : '251111012@mhs.ubhinus.ac.id';
 
   const handleLogout = () => {
+    // Sesi di server dicabut; kegagalan jaringan tidak menghalangi keluar dari aplikasi.
+    void api.post('/auth/logout').catch(() => undefined);
     clearAuthSession();
     navigate('/login');
   };

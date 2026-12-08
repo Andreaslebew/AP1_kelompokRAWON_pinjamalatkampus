@@ -1,108 +1,168 @@
-import { useCallback, useMemo, useState, type FC, type ReactNode } from 'react';
-import { AppDataContext, type AppData, type NewRequestInput, type SubmitResult } from './appDataContext';
-import { FACILITIES, MAHASISWA, NOTIFICATIONS, REQUESTS } from '../data/seed';
-import { DEMO_TODAY, formatTanggal, hasConflict } from '../lib/schedule';
-import type { AppNotification, BookingRequest, Facility, ItemStatus } from '../types';
+import { useCallback, useEffect, useMemo, useState, type FC, type ReactNode } from 'react';
+import { AppDataContext, type AppData, type SubmitResult } from './appDataContext';
+import { api, jalankan, pesanError, SESSION_EXPIRED, type Hasil } from '../services/api';
+import {
+  toFacility, toNotif, toPermohonan, toRequest, toUnit,
+  type FacilityDto, type NotifikasiDto, type PeminjamanDto, type PermohonanDto, type SuratDto, type UnitDto,
+} from '../services/mapper';
+import { getAuthSession } from '../utils/auth';
+import type { BookingRequest, Facility, SuratTerbit, Unit, PermohonanSurat, AppNotification } from '../types';
+
+interface Snapshot {
+    units: Unit[];
+    facilities: Facility[];
+    requests: BookingRequest[];
+    notifications: AppNotification[];
+    permohonan: PermohonanSurat[];
+    suratSaya: SuratTerbit[];
+}
+
+/** Seluruh data halaman diambil dari API (database). Server adalah satu-satunya sumber kebenaran. */
+async function ambilSemua(isMahasiswa: boolean): Promise<Snapshot> {
+    const [units, facilities, requests, notifications, permohonan, surat] = await Promise.all([
+        api.get<UnitDto[]>('/unit'),
+        api.get<FacilityDto[]>('/sarana'),
+        api.get<PeminjamanDto[]>('/peminjaman'),
+        api.get<NotifikasiDto[]>('/notifikasi'),
+        api.get<PermohonanDto[]>('/permohonan-surat'),
+        isMahasiswa ? api.get<SuratDto[]>('/surat') : Promise.resolve([] as SuratDto[]),
+    ]);
+    return {
+        units: units.map(toUnit),
+        facilities: facilities.map(toFacility),
+        requests: requests.map(toRequest),
+        notifications: notifications.map(toNotif),
+        permohonan: permohonan.map(toPermohonan),
+        suratSaya: surat,
+    };
+}
 
 export const AppDataProvider: FC<{ children: ReactNode }> = ({ children }) => {
-    const [facilities, setFacilities] = useState<Facility[]>(FACILITIES);
-    const [requests, setRequests] = useState<BookingRequest[]>(REQUESTS);
-    const [notifications, setNotifications] = useState<AppNotification[]>(NOTIFICATIONS);
+    const session = getAuthSession();
+    const isMahasiswa = session?.role === 'mahasiswa';
+    const [data, setData] = useState<Snapshot | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    const [percobaan, setPercobaan] = useState(0);
 
-    const submitRequest = useCallback(
-        (input: NewRequestInput): SubmitResult => {
-        const facility = facilities.find((f) => f.id === input.facilityId);
-        if (!facility) return { ok: false, error: 'Fasilitas tidak ditemukan.' };
-        if (facility.status === 'perawatan')
-            return { ok: false, error: 'Fasilitas sedang dalam perawatan dan belum bisa dipinjam.' };
-        if (!input.date) return { ok: false, error: 'Tanggal wajib diisi.' };
-        if (input.date < DEMO_TODAY)
-            return { ok: false, error: 'Tanggal peminjaman tidak boleh sebelum hari ini.' };
-        if (!input.start || !input.end) return { ok: false, error: 'Jam mulai dan jam selesai wajib diisi.' };
-        if (input.end <= input.start) return { ok: false, error: 'Jam selesai harus setelah jam mulai.' };
-        if (hasConflict(requests, input))
-            return { ok: false, error: 'Jadwal bentrok dengan peminjaman lain pada rentang waktu ini.' };
+    useEffect(() => {
+        let batal = false;
+        ambilSemua(isMahasiswa)
+            .then((snapshot) => {
+                if (!batal) setData(snapshot);
+            })
+            .catch((e) => {
+                if (!batal) setError(pesanError(e));
+            });
+        return () => {
+            batal = true;
+        };
+    }, [isMahasiswa, percobaan]);
 
-        const id = `r-${Date.now()}`;
-        setRequests((prev) => [
-            {
-            id,
-            facilityId: input.facilityId,
-            requester: MAHASISWA.name,
-            nim: MAHASISWA.nim,
-            date: input.date,
-            start: input.start,
-            end: input.end,
-            purpose: input.purpose.trim() || '-',
-            stage: 'menunggu',
-            diajukan: 'Baru saja',
-            },
-            ...prev,
-        ]);
-        return { ok: true, id };
-        },
-        [facilities, requests],
-    );
-
-    const decideRequest = useCallback(
-        (id: string, keputusan: 'setujui' | 'tolak') => {
-        const target = requests.find((r) => r.id === id);
-        if (!target) return;
-        const stage = keputusan === 'setujui' ? 'dipinjam' : 'ditolak';
-        setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, stage } : r)));
-
-        if (target.requester === MAHASISWA.name) {
-            const nama = facilities.find((f) => f.id === target.facilityId)?.name ?? 'Fasilitas';
-            setNotifications((prev) => [
-            {
-                id: `n-${Date.now()}`,
-                title: keputusan === 'setujui' ? 'Pengajuan disetujui' : 'Pengajuan ditolak',
-                body: `${nama} pada ${formatTanggal(target.date)}, ${target.start}–${target.end}.`,
-                waktu: 'Baru saja',
-                read: false,
-            },
-            ...prev,
-            ]);
-        }
-        },
-        [facilities, requests],
-    );
-
-    const markReturned = useCallback(
-        (id: string) => {
-        const target = requests.find((r) => r.id === id);
-        if (!target) return;
-        setRequests((prev) =>
-            prev.map((r) => (r.id === id ? { ...r, stage: 'dikembalikan', catatan: 'Dikembalikan hari ini' } : r)),
-        );
-        setFacilities((prev) =>
-            prev.map((f) => (f.id === target.facilityId && f.status === 'dipinjam' ? { ...f, status: 'tersedia' } : f)),
-        );
-        },
-        [requests],
-    );
-
-    const setItemStatus = useCallback((facilityId: string, status: ItemStatus) => {
-        setFacilities((prev) => prev.map((f) => (f.id === facilityId ? { ...f, status } : f)));
+    useEffect(() => {
+        const sesiHabis = () => window.location.replace('/login');
+        window.addEventListener(SESSION_EXPIRED, sesiHabis);
+        return () => window.removeEventListener(SESSION_EXPIRED, sesiHabis);
     }, []);
 
-    const markAllNotificationsRead = useCallback(() => {
-        setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-    }, []);
+    const refresh = useCallback(async () => {
+        setData(await ambilSemua(isMahasiswa));
+    }, [isMahasiswa]);
 
-    const value = useMemo<AppData>(
+    /** Menjalankan aksi ke server; bila berhasil, data dimuat ulang dari database. */
+    const jalankanLalu = useCallback(
+        async function <T>(aksi: () => Promise<T>): Promise<Hasil<T>> {
+            const hasil = await jalankan(aksi);
+            if (hasil.ok) await refresh().catch(() => undefined);
+            return hasil;
+        },
+        [refresh],
+    );
+
+    const aksi = useMemo(
         () => ({
-        facilities,
-        requests,
-        notifications,
-        submitRequest,
-        decideRequest,
-        markReturned,
-        setItemStatus,
-        markAllNotificationsRead,
+            submitRequest: async (input: Parameters<AppData['submitRequest']>[0]): Promise<SubmitResult> => {
+                const hasil = await jalankanLalu(() =>
+                    api.post<PeminjamanDto>('/peminjaman', {
+                        facilityId: Number(input.facilityId),
+                        date: input.date,
+                        start: input.start,
+                        end: input.end,
+                        purpose: input.purpose,
+                        lampiran: input.lampiran,
+                    }),
+                );
+                return hasil.ok ? { ok: true, id: String(hasil.data.id) } : { ok: false, error: hasil.error };
+            },
+            cancelRequest: (id: string) => jalankanLalu(() => api.post(`/peminjaman/${id}/batalkan`)),
+            decideRequest: (id: string, keputusan: 'setujui' | 'tolak', alasan = '') =>
+                jalankanLalu(() =>
+                    keputusan === 'setujui'
+                        ? api.post(`/peminjaman/${id}/setujui`)
+                        : api.post(`/peminjaman/${id}/tolak`, { alasan }),
+                ),
+            verifyAttachment: (lampiranId: number, kode: string) =>
+                jalankanLalu(() => api.post(`/lampiran/${lampiranId}/verifikasi`, { kode })),
+            handOver: (id: string, input: { kunciRuangan: string; atk?: string; keterangan?: string }) =>
+                jalankanLalu(() => api.post(`/peminjaman/${id}/penyerahan`, input)),
+            remindReturn: (id: string) => jalankanLalu(() => api.post(`/peminjaman/${id}/pengingat`)),
+            requestReturn: (id: string) => jalankanLalu(() => api.post(`/peminjaman/${id}/pengembalian`, {})),
+            markReturned: (id: string, input: { kondisi: string; catatan?: string }) =>
+                jalankanLalu(() => api.post(`/peminjaman/${id}/verifikasi-pengembalian`, input)),
+            reportDamage: (id: string, input: { deskripsi: string; foto?: { nama: string; data: string } }) =>
+                jalankanLalu(() => api.post(`/peminjaman/${id}/laporan-kerusakan`, input)),
+            setItemStatus: (facilityId: string, status: string) =>
+                jalankanLalu(() => api.patch(`/sarana/${facilityId}/status`, { status })),
+            saveFacility: (id: string | null, input: object) =>
+                jalankanLalu(() => (id === null ? api.post('/sarana', input) : api.put(`/sarana/${id}`, input))),
+            deleteFacility: (id: string) => jalankanLalu(() => api.delete(`/sarana/${id}`)),
+            addClosure: (facilityId: string, input: object) =>
+                jalankanLalu(() => api.post(`/sarana/${facilityId}/jadwal-tutup`, input)),
+            removeClosure: (facilityId: string, closureId: number) =>
+                jalankanLalu(() => api.delete(`/sarana/${facilityId}/jadwal-tutup/${closureId}`)),
+            submitKegiatan: (input: object) => jalankanLalu(() => api.post('/permohonan-surat/kegiatan', input)),
+            submitBauk: (input: object) => jalankanLalu(() => api.post('/permohonan-surat/bauk', input)),
+            decidePermohonan: (id: string, keputusan: 'setujui' | 'tolak', alasan = '') =>
+                jalankanLalu(() =>
+                    keputusan === 'setujui'
+                        ? api.post(`/permohonan-surat/${id}/setujui`)
+                        : api.post(`/permohonan-surat/${id}/tolak`, { alasan }),
+                ),
+            markAllNotificationsRead: () => jalankanLalu(() => api.post('/notifikasi/baca-semua')),
         }),
-        [facilities, requests, notifications, submitRequest, decideRequest, markReturned, setItemStatus, markAllNotificationsRead],
+        [jalankanLalu],
     );
+
+    const value = useMemo<AppData | null>(() => {
+        if (!data || !session) return null;
+        return {
+            ...data,
+            me: { name: session.nama, nim: session.nim, unit: session.unit, role: session.role },
+            refresh,
+            ...aksi,
+        } as AppData;
+    }, [data, session, refresh, aksi]);
+
+    if (!value) {
+        return error ? (
+            <div role="alert" className="flex flex-col items-start gap-3 px-4 py-6">
+                <p className="text-body text-danger">{error}</p>
+                <button
+                    type="button"
+                    className="font-semibold text-primary"
+                    onClick={() => {
+                        setError(null);
+                        setPercobaan((n) => n + 1);
+                    }}
+                >
+                    Coba lagi
+                </button>
+            </div>
+        ) : (
+            <p role="status" className="px-4 py-6 text-body text-gray-500">
+                Memuat data…
+            </p>
+        );
+    }
 
     return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;
 };

@@ -6,7 +6,7 @@ import { StatusBadge } from '../../components/StatusBadge/StatusBadge';
 import { chipClass, UNIT_FILTER_ORDER } from '../../lib/chip';
 import { DEMO_NOW, DEMO_TODAY, endAt, formatJam, formatTanggal, isLate } from '../../lib/schedule';
 import { useAppData } from '../../store/useAppData';
-import type { BookingRequest, UnitCode } from '../../types';
+import type { BookingRequest, KondisiSarana, UnitCode } from '../../types';
 
 const lamaTerlambat = (r: BookingRequest) => {
     const menit = Math.round((DEMO_NOW.getTime() - endAt(r).getTime()) / 60000);
@@ -17,12 +17,13 @@ const lamaTerlambat = (r: BookingRequest) => {
 };
 
 export const PengembalianStaf: FC = () => {
-    const { facilities, requests, markReturned } = useAppData();
+    const { facilities, requests, markReturned, remindReturn } = useAppData();
     const [hariIni, setHariIni] = useState(true);
     const [hanyaTerlambat, setHanyaTerlambat] = useState(false);
     const [unit, setUnit] = useState<UnitCode | 'semua'>('semua');
     const [diingatkan, setDiingatkan] = useState<string[]>([]);
     const [konfirmasiId, setKonfirmasiId] = useState<string | null>(null);
+    const [kondisi, setKondisi] = useState<KondisiSarana>('baik');
 
     const dipinjam = requests.filter((r) => r.stage === 'dipinjam');
     const jumlahTerlambat = dipinjam.filter((r) => isLate(r)).length;
@@ -115,13 +116,25 @@ export const PengembalianStaf: FC = () => {
                                 <p id={`konf-${r.id}`} className="text-body font-semibold">
                                     Tandai {f.name} dikembalikan?
                                 </p>
+                                <label className="flex flex-col gap-1 text-sm font-semibold text-gray-800">
+                                    Kondisi sarana
+                                    <select
+                                        value={kondisi}
+                                        onChange={(e) => setKondisi(e.target.value as KondisiSarana)}
+                                        className="h-10 rounded-lg border border-gray-200 bg-white px-3 font-normal"
+                                    >
+                                        <option value="baik">Baik</option>
+                                        <option value="rusak">Rusak</option>
+                                        <option value="hilang">Hilang</option>
+                                    </select>
+                                </label>
                                 <div className="grid grid-cols-2 gap-2">
                                     <Button variant="secondary" onClick={() => setKonfirmasiId(null)}>
                                         Batal
                                     </Button>
                                     <Button
                                         onClick={() => {
-                                            markReturned(r.id);
+                                            void markReturned(r.id, { kondisi });
                                             setKonfirmasiId(null);
                                         }}
                                     >
@@ -134,7 +147,11 @@ export const PengembalianStaf: FC = () => {
                                 <Button
                                     variant="secondary"
                                     disabled={sudahDiingatkan}
-                                    onClick={() => setDiingatkan((prev) => [...prev, r.id])}
+                                    onClick={() => {
+                                        void remindReturn(r.id).then((h) => {
+                                            if (h.ok) setDiingatkan((prev) => [...prev, r.id]);
+                                        });
+                                    }}
                                 >
                                     {sudahDiingatkan ? 'Terkirim' : 'Ingatkan'}
                                 </Button>

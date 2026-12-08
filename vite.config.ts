@@ -3,6 +3,9 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  // Semua panggilan /api diteruskan ke server backend (npm run server).
+  server: { proxy: { '/api': 'http://localhost:3001' } },
+  preview: { proxy: { '/api': 'http://localhost:3001' } },
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',

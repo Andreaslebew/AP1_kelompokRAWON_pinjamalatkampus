@@ -5,14 +5,13 @@ import { Card } from '../../components/Card/Card';
 import { IconTile } from '../../components/IconTile';
 import { PageHeader } from '../../components/PageHeader';
 import { RequestCard } from '../../components/RequestCard';
-import { STAF } from '../../data/seed';
 import { DEMO_TODAY, firstName, formatTanggalPanjang, greeting, isLate } from '../../lib/schedule';
 import { useAppData } from '../../store/useAppData';
 
 const TILE = 'flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white p-3 text-caption font-semibold text-gray-700';
 
 export const DashboardStaf: FC = () => {
-    const { facilities, requests, decideRequest } = useAppData();
+    const { facilities, requests, decideRequest, me, verifyAttachment } = useAppData();
     const menunggu = requests.filter((r) => r.stage === 'menunggu');
     const dipinjam = requests.filter((r) => r.stage === 'dipinjam');
     const pengembalianHariIni = dipinjam.filter((r) => r.date === DEMO_TODAY);
@@ -35,13 +34,13 @@ export const DashboardStaf: FC = () => {
     return (
         <div className="flex flex-col gap-6 px-4 pb-6">
         <PageHeader
-            title={`${greeting()}, ${firstName(STAF.name)}`}
+            title={`${greeting()}, ${firstName(me.name)}`}
             subtitle={formatTanggalPanjang(DEMO_TODAY)}
         />
 
         <div>
             <span className="inline-flex items-center gap-1 rounded-full border border-primary px-3 py-1 text-caption font-semibold text-primary">
-            {STAF.unit} <Check className="size-3.5" aria-hidden />
+            {me.unit} <Check className="size-3.5" aria-hidden />
             </span>
         </div>
 
@@ -99,7 +98,8 @@ export const DashboardStaf: FC = () => {
             const f = facilities.find((x) => x.id === r.facilityId);
             if (!f) return null;
             return (
-                <RequestCard key={r.id} request={r} facility={f} onDecide={(k) => decideRequest(r.id, k)} />
+                <RequestCard key={r.id} request={r} facility={f} onDecide={(k, alasan) => decideRequest(r.id, k, alasan)}
+                onVerify={verifyAttachment} />
             );
             })}
         </section>

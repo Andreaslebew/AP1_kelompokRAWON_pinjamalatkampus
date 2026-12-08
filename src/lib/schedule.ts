@@ -1,8 +1,19 @@
 import type { BookingRequest, RequestStage } from '../types';
 
 // Jam dan tanggal demo, disamakan dengan mockup (Sabtu/Minggu 4 Okt 2026, 12.40 WIB).
-export const DEMO_TODAY = '2026-10-04';
-export const DEMO_NOW = new Date(2026, 9, 4, 12, 40);
+// Hari dan jam saat ini (menurut perangkat). Nama lama dipertahankan agar halaman tidak perlu diubah.
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const sekarang = new Date();
+/** Tanggal lokal (yyyy-mm-dd) untuk hari ini. */
+export const hariIni = (now: Date = new Date()) =>
+  `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+
+export const DEMO_TODAY = hariIni(sekarang);
+export const DEMO_NOW = sekarang;
+
+/** Waktu singkat dari timestamp ISO, mis. "5 Okt, 08.10". */
+export const waktuLabel = (iso: string) =>
+  new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 const BULAN_PENDEK = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const BULAN_PANJANG = [
@@ -53,6 +64,7 @@ const STAGE_STEP: Record<RequestStage, number> = {
     dipinjam: 2,
     dikembalikan: 3,
     ditolak: -1,
+    dibatalkan: -1,
 };
 export const stageStep = (stage: RequestStage) => STAGE_STEP[stage];
 

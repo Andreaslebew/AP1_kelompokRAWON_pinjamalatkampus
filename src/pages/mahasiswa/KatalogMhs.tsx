@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { FacilityCard } from '../../components/FacilityCard';
 import { PageHeader } from '../../components/PageHeader';
-import { UNITS } from '../../data/seed';
 import { chipClass } from '../../lib/chip';
 import { DEMO_TODAY, formatTanggal } from '../../lib/schedule';
 import { useAppData } from '../../store/useAppData';
@@ -17,10 +16,10 @@ const STATUS_OPTIONS: { value: ItemStatus | 'semua'; label: string }[] = [
 ];
 
 export const KatalogMhs: FC = () => {
-    const { facilities, requests } = useAppData();
+    const { facilities, requests, units } = useAppData();
     const [params, setParams] = useSearchParams();
     const unitParam = params.get('unit') as UnitCode | null;
-    const unit: UnitCode = unitParam && UNITS.some((u) => u.code === unitParam) ? unitParam : 'KTI';
+    const unit: UnitCode = unitParam && units.some((u) => u.code === unitParam) ? unitParam : 'KTI';
 
     const [query, setQuery] = useState('');
     const [showFilter, setShowFilter] = useState(false);
@@ -60,7 +59,7 @@ export const KatalogMhs: FC = () => {
         </label>
 
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-            {UNITS.map((u) => (
+            {units.filter((u) => u.kelolaSarana).map((u) => (
             <button
                 key={u.code}
                 type="button"
