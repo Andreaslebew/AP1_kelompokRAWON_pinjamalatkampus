@@ -35,7 +35,7 @@ export const DetailFasilitasMhs: FC = () => {
     const navigate = useNavigate();
     const { facilities, units, suratSaya, submitRequest } = useAppData();
 
-    const [form, setForm] = useState<FormState>({ date: DEMO_TODAY, start: '09:00', end: '11:00', purpose: '' });
+    const [form, setForm] = useState<FormState>({ date: DEMO_TODAY(), start: '09:00', end: '11:00', purpose: '' });
     const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, string>>>({});
     const [lampiran, setLampiran] = useState<Partial<Record<JenisSurat, string>>>({});
     const [error, setError] = useState<string | null>(null);
@@ -193,7 +193,7 @@ export const DetailFasilitasMhs: FC = () => {
                         <FormField
                             label="Tanggal"
                             type="date"
-                            min={DEMO_TODAY}
+                            min={DEMO_TODAY()}
                             value={form.date}
                             onChange={ubah('date')}
                             error={fieldErrors.date}

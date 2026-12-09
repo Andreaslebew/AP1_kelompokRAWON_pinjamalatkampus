@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+import type { PeminjamanDto } from '../services/mapper';
 import { AUTH_STORAGE_KEY } from '../utils/auth';
 
 /** Data tiruan untuk pengujian: meniru bentuk respons server, tanpa database. */
@@ -28,7 +29,9 @@ export function sesiUji(peran: 'mahasiswa' | 'staf') {
 }
 
 /** Memasang fetch tiruan. Login: akun mahasiswa 251111012 dengan kata sandi 123, atau akun staf @ubhinus.ac.id. */
-export function pasangFetch() {
+export function pasangFetch(options: { peminjaman?: PeminjamanDto[] } = {}) {
+  let peminjaman = [...(options.peminjaman ?? [])];
+
   vi.stubGlobal(
     'fetch',
     vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
@@ -48,10 +51,33 @@ export function pasangFetch() {
       }
       if (path === '/auth/logout') return new Response(null, { status: 204 });
 
+      if (path === '/peminjaman' && method === 'GET') return json(peminjaman);
+
+      const keputusan = path.match(/^\/peminjaman\/(\d+)\/(setujui|tolak)$/);
+      if (keputusan && method === 'POST') {
+        const [, id, tindakan] = keputusan;
+        const index = peminjaman.findIndex((request) => request.id === Number(id));
+        if (index === -1) return json({ error: 'Permintaan tidak ditemukan.' }, 404);
+
+        let alasan: string | undefined;
+        if (tindakan === 'tolak') {
+          const body = JSON.parse(String(init?.body)) as { alasan?: unknown };
+          alasan = typeof body.alasan === 'string' ? body.alasan.trim() : '';
+          if (!alasan) return json({ error: 'Alasan penolakan wajib diisi.' }, 400);
+        }
+
+        const updated: PeminjamanDto = {
+          ...peminjaman[index],
+          stage: tindakan === 'setujui' ? 'dipinjam' : 'ditolak',
+          ...(alasan ? { catatan: alasan } : {}),
+        };
+        peminjaman = peminjaman.map((request, i) => (i === index ? updated : request));
+        return json(updated);
+      }
+
       const data: Record<string, unknown> = {
         '/unit': UNITS,
         '/sarana': FACILITIES,
-        '/peminjaman': [],
         '/notifikasi': [],
         '/permohonan-surat': [],
         '/surat': [],

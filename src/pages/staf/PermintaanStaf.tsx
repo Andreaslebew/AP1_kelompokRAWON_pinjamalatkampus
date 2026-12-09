@@ -42,7 +42,7 @@ export const PermintaanStaf: FC = () => {
             !!x.f &&
             masuk(tab, x.r.stage) &&
             (unit === 'semua' || x.f.unit === unit) &&
-            (!hariIni || x.r.date === DEMO_TODAY) &&
+            (!hariIni || x.r.date === DEMO_TODAY()) &&
             (!q || `${x.r.requester} ${x.f.name}`.toLowerCase().includes(q)),
         )
         .sort((a, b) => {

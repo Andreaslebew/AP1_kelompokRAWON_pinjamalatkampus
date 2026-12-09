@@ -9,7 +9,7 @@ import { useAppData } from '../../store/useAppData';
 import type { BookingRequest, KondisiSarana, UnitCode } from '../../types';
 
 const lamaTerlambat = (r: BookingRequest) => {
-    const menit = Math.round((DEMO_NOW.getTime() - endAt(r).getTime()) / 60000);
+    const menit = Math.round((DEMO_NOW().getTime() - endAt(r).getTime()) / 60000);
     if (menit < 60) return `Terlambat ${menit} menit`;
     const jam = Math.floor(menit / 60);
     const sisa = menit % 60;
@@ -32,7 +32,7 @@ export const PengembalianStaf: FC = () => {
         .map((r) => ({ r, f: facilities.find((x) => x.id === r.facilityId) }))
         .filter(({ r, f }) => {
             if (!f) return false;
-            if (hariIni && r.date !== DEMO_TODAY) return false;
+            if (hariIni && r.date !== DEMO_TODAY()) return false;
             if (hanyaTerlambat && !isLate(r)) return false;
             if (unit !== 'semua' && f.unit !== unit) return false;
             return true;
@@ -103,7 +103,7 @@ export const PengembalianStaf: FC = () => {
                                 Batas
                             </span>
                             <span className="font-semibold">
-                                {r.date === DEMO_TODAY ? 'Hari ini' : formatTanggal(r.date)} · {formatJam(r.end)}
+                                {r.date === DEMO_TODAY() ? 'Hari ini' : formatTanggal(r.date)} · {formatJam(r.end)}
                             </span>
                         </div>
 
@@ -161,7 +161,7 @@ export const PengembalianStaf: FC = () => {
 
                         {sudahDiingatkan && (
                             <p role="status" className="text-caption text-info">
-                                Pengingat ditandai terkirim (simulasi prototipe).
+                                Pengingat ditandai terkirim.
                             </p>
                         )}
                     </div>

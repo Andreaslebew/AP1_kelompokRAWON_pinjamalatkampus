@@ -71,7 +71,7 @@ export const BerandaMhs: FC = () => {
                     <p className="text-caption font-semibold text-gray-500">{f.unit}</p>
                     <p className="text-h5 font-semibold">{f.name}</p>
                     <p className="text-caption text-gray-500">
-                        Kembali {r.date === DEMO_TODAY ? 'hari ini' : formatTanggal(r.date)} · {formatJam(r.end)}
+                        Kembali {r.date === DEMO_TODAY() ? 'hari ini' : formatTanggal(r.date)} · {formatJam(r.end)}
                     </p>
                     </div>
                     <StatusBadge status={late ? 'terlambat' : 'dipinjam'} />
