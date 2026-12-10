@@ -35,7 +35,7 @@ export const LoginPage: React.FC = () => {
       trimmedInput === '251111012' ? '251111012@mhs.ubhinus.ac.id' : trimmedInput;
 
     const role = detectRoleFromEmail(trimmedEmail);
-    if (!role || (trimmedEmail === '251111012@mhs.ubhinus.ac.id' && password !== '123')) {
+    if (!role) {
       setPasswordError('Email atau password salah.');
       return;
     }

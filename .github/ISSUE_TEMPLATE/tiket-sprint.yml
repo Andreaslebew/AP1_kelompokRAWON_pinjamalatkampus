@@ -1,0 +1,69 @@
+name: Tiket Sprint (RAWON)
+description: Template standar tiket fitur/perbaikan untuk papan kerja Sprint 2 kelompok RAWON
+title: "[SPRINT-2] "
+labels: ["sprint-2"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pastikan setiap tiket memiliki **deskripsi jelas**, **kriteria penerimaan (Given-When-Then)**, **prioritas**, **dependensi**, dan **due date**.
+
+  - type: textarea
+    id: deskripsi
+    attributes:
+      label: Deskripsi
+      description: Jelaskan konteks fitur/tugas dan tujuan bagi pengguna (Mahasiswa atau Staf BAA/BAUK/KTI).
+      placeholder: Sebagai mahasiswa, saya ingin ... agar ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Kriteria Penerimaan (Given-When-Then)
+      description: Tuliskan minimal 1-2 skenario uji penerimaan yang terukur.
+      value: |
+        - **Given** ...
+          **When** ...
+          **Then** ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioritas
+    attributes:
+      label: Prioritas
+      options:
+        - P0 - Kritis (Blocker MVP)
+        - P1 - Tinggi
+        - P2 - Sedang
+        - P3 - Rendah
+    validations:
+      required: true
+
+  - type: input
+    id: dependensi
+    attributes:
+      label: Dependensi
+      description: Nomor tiket lain yang harus selesai terlebih dahulu (tulis "Tidak ada" jika mandiri).
+      placeholder: "Contoh: #1, #2 atau Tidak ada"
+    validations:
+      required: true
+
+  - type: input
+    id: due_date
+    attributes:
+      label: Due Date
+      description: Target tanggal selesai tiket (format YYYY-MM-DD).
+      placeholder: "2026-12-03"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: definisi_selesai
+    attributes:
+      label: Definition of Done (DoD)
+      options:
+        - label: Kode lulus `npm run lint`, `npm test`, dan `npm run build`
+        - label: PR sudah direview minimal 1 anggota tim dan CI berstatus hijau
+        - label: Kartu dipindahkan ke kolom Done setelah di-merge ke `main`
