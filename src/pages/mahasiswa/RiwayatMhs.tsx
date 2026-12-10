@@ -14,7 +14,7 @@ import { useAppData } from '../../store/useAppData';
 type Filter = 'semua' | 'dikembalikan' | 'ditolak' | 'dibatalkan';
 
 export const RiwayatMhs: FC = () => {
-    const { facilities, requests, notifications, markAllNotificationsRead, me } = useAppData();
+    const { facilities, requests, notifications, markAllNotificationsRead } = useAppData();
     const [filter, setFilter] = useState<Filter>('semua');
     const [showFilter, setShowFilter] = useState(false);
 

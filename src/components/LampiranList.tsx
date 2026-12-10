@@ -5,6 +5,7 @@ import { StatusBadge } from './StatusBadge/StatusBadge';
 import { type Hasil } from '../services/api';
 import type { JenisSurat, LampiranSurat } from '../types';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const NAMA_JENIS: Record<JenisSurat, string> = {
     kemahasiswaan: 'Kemahasiswaan',
     bauk: 'BAUK',

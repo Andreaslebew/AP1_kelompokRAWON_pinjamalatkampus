@@ -11,5 +11,6 @@ export default defineConfig({
     setupFiles: './src/setupTests.ts',
     globals: false,
     testTimeout: 10000,
+    exclude: ['**/node_modules/**', '**/dist/**', 'server/**'],
   },
 })

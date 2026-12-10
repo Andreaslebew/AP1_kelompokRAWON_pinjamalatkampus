@@ -60,11 +60,11 @@ describe('LoginPage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Password belum diisi.');
   });
 
-  it('menampilkan pesan error jika kata sandi akun 251111012 salah', async () => {
+  it('menampilkan pesan error jika NIM tidak dikenali sebagai email kampus', async () => {
     const user = userEvent.setup();
     renderLogin();
-    await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'salah');
+    await user.type(screen.getByPlaceholderText('Email'), '999999999');
+    await user.type(screen.getByPlaceholderText('Kata sandi'), 'rahasia');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Email atau password salah.');
   });
@@ -78,7 +78,7 @@ describe('LoginPage', () => {
     expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
   });
 
-  it('mengarahkan mahasiswa jika memasukkan 251111012 dengan kata sandi 123', async () => {
+  it('mengarahkan mahasiswa jika memasukkan 251111012 dengan kata sandi terisi', async () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '251111012');

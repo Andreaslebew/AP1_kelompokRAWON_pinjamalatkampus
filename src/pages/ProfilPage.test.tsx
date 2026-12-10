@@ -35,7 +35,7 @@ describe('ProfilPage', () => {
   it('menampilkan email dari sesi login jika tersedia', () => {
     localStorage.setItem(
       AUTH_STORAGE_KEY,
-      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa' }),
+      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa', token: 't-mhs', nama: 'Jovan' }),
     );
     renderProfil('/mahasiswa/profil');
     expect(screen.getByText('jovan@mhs.ubhinus.ac.id')).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe('ProfilPage', () => {
     const user = userEvent.setup();
     localStorage.setItem(
       AUTH_STORAGE_KEY,
-      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa' }),
+      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa', token: 't-mhs', nama: 'Jovan' }),
     );
     renderProfil('/mahasiswa/profil');
     await user.click(screen.getByRole('button', { name: /Keluar/i }));
@@ -68,7 +68,7 @@ describe('ProfilPage', () => {
     const user = userEvent.setup();
     localStorage.setItem(
       AUTH_STORAGE_KEY,
-      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa' }),
+      JSON.stringify({ email: 'jovan@mhs.ubhinus.ac.id', role: 'mahasiswa', token: 't-mhs', nama: 'Jovan' }),
     );
     renderProfil('/mahasiswa/profil');
     await user.click(screen.getByRole('button', { name: /Keluar/i }));

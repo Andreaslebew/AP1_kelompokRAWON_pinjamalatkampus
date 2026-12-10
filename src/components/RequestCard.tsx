@@ -1,5 +1,4 @@
 import type { FC, ReactNode } from 'react';
-import { Button } from './Button/Button';
 import { Card } from './Card/Card';
 import { DecisionButtons } from './DecisionButtons';
 import { FacilityIcon } from './FacilityIcon';
