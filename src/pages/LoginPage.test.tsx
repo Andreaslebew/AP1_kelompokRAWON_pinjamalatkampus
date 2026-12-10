@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { LoginPage } from './LoginPage';
+import { pasangFetch } from '../test/fakeApi';
 
 function renderLogin() {
   return render(
@@ -19,6 +20,7 @@ function renderLogin() {
 describe('LoginPage', () => {
   beforeEach(() => {
     localStorage.clear();
+    pasangFetch();
   });
 
   it('menampilkan elemen halaman login sesuai desain', () => {
@@ -71,7 +73,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'kata-sandi-uji');
+    await user.type(screen.getByPlaceholderText('Kata sandi'), '123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
   });
@@ -80,7 +82,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '251111012');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'kata-sandi-uji');
+    await user.type(screen.getByPlaceholderText('Kata sandi'), '123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
   });

@@ -6,18 +6,17 @@ import { FacilityIcon, UnitIcon } from '../../components/FacilityIcon';
 import { IconTile } from '../../components/IconTile';
 import { PageHeader } from '../../components/PageHeader';
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge';
-import { MAHASISWA, UNITS } from '../../data/seed';
 import { DEMO_TODAY, firstName, formatJam, formatTanggal, greeting, isLate, sisaWaktu } from '../../lib/schedule';
 import { useAppData } from '../../store/useAppData';
 
 export const BerandaMhs: FC = () => {
-    const { facilities, requests } = useAppData();
-    const aktif = requests.filter((r) => r.requester === MAHASISWA.name && r.stage === 'dipinjam');
+    const { facilities, requests, me, units } = useAppData();
+    const aktif = requests.filter((r) => r.requester === me.name && r.stage === 'dipinjam');
 
     return (
         <div className="flex flex-col gap-6 px-4 pb-6">
         <PageHeader
-            title={`${greeting()}, ${firstName(MAHASISWA.name).toUpperCase()}`}
+            title={`${greeting()}, ${firstName(me.name).toUpperCase()}`}
             subtitle="Apa yang ingin kamu pinjam?"
         />
 
@@ -35,7 +34,7 @@ export const BerandaMhs: FC = () => {
             <Link to="/mahasiswa/katalog" className="text-body font-semibold text-primary">Lihat semua</Link>
             </div>
             <div className="grid grid-cols-3 gap-2">
-            {UNITS.map((u) => (
+            {units.filter((u) => u.kelolaSarana).map((u) => (
                 <Link
                 key={u.code}
                 to={`/mahasiswa/katalog?unit=${u.code}`}

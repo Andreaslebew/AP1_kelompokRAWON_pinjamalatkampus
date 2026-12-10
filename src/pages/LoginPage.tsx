@@ -3,7 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { User, Lock, Unlock } from 'lucide-react';
 import logoUbhinus from '../assets/logo-ubhinus.png';
 import { PhoneFrame } from '../components/layout/PhoneFrame';
-import { AUTH_STORAGE_KEY, detectRoleFromEmail, type AuthSession } from '../utils/auth';
+import { AUTH_STORAGE_KEY, type AuthSession } from '../utils/auth';
+import { ApiError, api, pesanError } from '../services/api';
+
+interface LoginResponse {
+  token: string;
+  user: { id: number; name: string; email: string; role: 'mahasiswa' | 'admin'; nim?: string; unit?: string };
+}
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -13,7 +19,7 @@ export const LoginPage: React.FC = () => {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setEmailError(null);
     setPasswordError(null);
@@ -34,19 +40,26 @@ export const LoginPage: React.FC = () => {
     const trimmedEmail =
       trimmedInput === '251111012' ? '251111012@mhs.ubhinus.ac.id' : trimmedInput;
 
-    const role = detectRoleFromEmail(trimmedEmail);
-    if (!role) {
-      setPasswordError('Email atau password salah.');
-      return;
-    }
-
-    const session: AuthSession = { email: trimmedEmail, role };
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-
-    if (role === 'mahasiswa') {
-      navigate('/mahasiswa/beranda');
-    } else {
-      navigate('/staf/dashboard');
+    try {
+      // Verifikasi email dan password dilakukan server terhadap database.
+      const { token, user } = await api.post<LoginResponse>('/auth/login', {
+        email: trimmedEmail,
+        password,
+      });
+      const session: AuthSession = {
+        email: user.email,
+        role: user.role === 'admin' ? 'staf' : 'mahasiswa',
+        token,
+        nama: user.name,
+        nim: user.nim,
+        unit: user.unit,
+      };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+      navigate(session.role === 'mahasiswa' ? '/mahasiswa/beranda' : '/staf/dashboard');
+    } catch (err) {
+      setPasswordError(
+        err instanceof ApiError && err.status === 401 ? 'Email atau password salah.' : pesanError(err),
+      );
     }
   };
 

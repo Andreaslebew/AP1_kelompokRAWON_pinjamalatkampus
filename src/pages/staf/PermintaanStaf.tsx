@@ -1,4 +1,6 @@
 import { useState, type FC } from 'react';
+import { Link } from 'react-router-dom';
+import { PenyerahanForm } from '../../components/PenyerahanForm';
 import { ArrowUpDown, Search } from 'lucide-react';
 import { IconButton } from '../../components/IconButton';
 import { PageHeader } from '../../components/PageHeader';
@@ -24,7 +26,7 @@ const masuk = (tab: Tab, stage: RequestStage) =>
         : stage === 'ditolak';
 
 export const PermintaanStaf: FC = () => {
-    const { facilities, requests, decideRequest } = useAppData();
+    const { facilities, requests, decideRequest, verifyAttachment, handOver, units, me } = useAppData();
     const [tab, setTab] = useState<Tab>('menunggu');
     const [unit, setUnit] = useState<UnitCode | 'semua'>('semua');
     const [hariIni, setHariIni] = useState(false);
@@ -73,6 +75,12 @@ export const PermintaanStaf: FC = () => {
                 className="flex-1 bg-transparent text-body outline-none placeholder:text-gray-400"
             />
             </label>
+        )}
+
+        {units.find((u) => u.code === me.unit)?.jenisSuratTerbit && (
+            <Link to="/staf/surat" className="text-caption font-semibold text-primary">
+                Permohonan surat →
+            </Link>
         )}
 
         <div role="tablist" className="grid grid-cols-3 gap-1 rounded-lg border border-gray-200 bg-white p-1">
@@ -124,8 +132,13 @@ export const PermintaanStaf: FC = () => {
             key={r.id}
             request={r}
             facility={f}
-            onDecide={r.stage === 'menunggu' ? (k) => decideRequest(r.id, k) : undefined}
-            />
+            onVerify={verifyAttachment}
+            onDecide={r.stage === 'menunggu' ? (k, alasan) => decideRequest(r.id, k, alasan) : undefined}
+            >
+            {r.stage === 'dipinjam' && units.find((u) => u.code === f.unit)?.perluPenyerahan && (
+                <PenyerahanForm request={r} onSubmit={(input) => handOver(r.id, input)} />
+            )}
+            </RequestCard>
         ))}
         </div>
     );

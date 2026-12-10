@@ -7,12 +7,11 @@ import { IconButton } from '../../components/IconButton';
 import { IconTile } from '../../components/IconTile';
 import { PageHeader } from '../../components/PageHeader';
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge';
-import { MAHASISWA } from '../../data/seed';
 import { chipClass } from '../../lib/chip';
 import { formatTanggalLengkap } from '../../lib/schedule';
 import { useAppData } from '../../store/useAppData';
 
-type Filter = 'semua' | 'dikembalikan' | 'ditolak';
+type Filter = 'semua' | 'dikembalikan' | 'ditolak' | 'dibatalkan';
 
 export const RiwayatMhs: FC = () => {
     const { facilities, requests, notifications, markAllNotificationsRead } = useAppData();
@@ -21,8 +20,7 @@ export const RiwayatMhs: FC = () => {
 
     const riwayat = requests.filter(
         (r) =>
-        r.requester === MAHASISWA.name &&
-        (r.stage === 'dikembalikan' || r.stage === 'ditolak') &&
+        (r.stage === 'dikembalikan' || r.stage === 'ditolak' || r.stage === 'dibatalkan') &&
         (filter === 'semua' || r.stage === filter),
     );
 
@@ -69,7 +67,7 @@ export const RiwayatMhs: FC = () => {
 
             {showFilter && (
             <div role="group" aria-label="Filter riwayat" className="flex gap-2">
-                {(['semua', 'dikembalikan', 'ditolak'] as const).map((value) => (
+                {(['semua', 'dikembalikan', 'ditolak', 'dibatalkan'] as const).map((value) => (
                 <button
                     key={value}
                     type="button"
@@ -77,7 +75,7 @@ export const RiwayatMhs: FC = () => {
                     onClick={() => setFilter(value)}
                     className={chipClass(filter === value)}
                 >
-                    {value === 'semua' ? 'Semua' : value === 'dikembalikan' ? 'Dikembalikan' : 'Ditolak'}
+                    {value === 'semua' ? 'Semua' : value === 'dikembalikan' ? 'Dikembalikan' : value === 'ditolak' ? 'Ditolak' : 'Dibatalkan'}
                 </button>
                 ))}
             </div>
@@ -89,7 +87,8 @@ export const RiwayatMhs: FC = () => {
             const f = facilities.find((x) => x.id === r.facilityId);
             if (!f) return null;
             return (
-                <Link key={r.id} to={`/mahasiswa/fasilitas/${f.id}`} className="block rounded-lg">
+                <div key={r.id} className="flex flex-col gap-1">
+                <Link to={`/mahasiswa/fasilitas/${f.id}`} className="block rounded-lg">
                 <Card className="flex items-center gap-4 hover:bg-gray-50">
                     <IconTile>
                     <FacilityIcon icon={f.icon} />
@@ -99,16 +98,22 @@ export const RiwayatMhs: FC = () => {
                         <p className="text-caption font-semibold uppercase tracking-wide text-gray-500">
                         {f.unit} · {formatTanggalLengkap(r.date)}
                         </p>
-                        <StatusBadge status={r.stage === 'ditolak' ? 'ditolak' : 'dikembalikan'} />
+                        <StatusBadge status={r.stage === 'dibatalkan' ? 'dibatalkan' : r.stage === 'ditolak' ? 'ditolak' : 'dikembalikan'} />
                     </div>
                     <p className="text-h5 font-semibold">{f.name}</p>
                     <p className="text-caption text-gray-500">
-                        {r.catatan ?? (r.stage === 'ditolak' ? 'Ditolak oleh staf' : '-')}
+                        {r.catatan ?? (r.stage === 'ditolak' ? 'Ditolak oleh admin' : r.stage === 'dibatalkan' ? 'Dibatalkan oleh kamu' : '-')}
                     </p>
                     </div>
                     <ChevronRight className="size-5 text-gray-400" aria-hidden />
                 </Card>
                 </Link>
+                {r.stage === 'dikembalikan' && (
+                    <Link to={`/mahasiswa/kerusakan/${r.id}`} className="self-end text-caption font-semibold text-primary">
+                        Lapor kerusakan
+                    </Link>
+                )}
+                </div>
             );
             })}
         </section>
