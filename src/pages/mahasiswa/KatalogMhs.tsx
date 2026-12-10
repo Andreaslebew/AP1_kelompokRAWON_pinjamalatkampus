@@ -38,7 +38,7 @@ export const KatalogMhs: FC = () => {
         const aktif = requests.find((r) => r.facilityId === facilityId && r.stage === 'dipinjam');
         if (!aktif) return undefined;
         const jam = aktif.end.replace(':', '.');
-        return aktif.date === DEMO_TODAY
+        return aktif.date === DEMO_TODAY()
             ? `Kembali est. hari ini ${jam}`
             : `Tersedia lagi: ${formatTanggal(aktif.date)} ${jam}`;
     };

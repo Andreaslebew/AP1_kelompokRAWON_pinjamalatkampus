@@ -1,15 +1,13 @@
 import type { BookingRequest, RequestStage } from '../types';
 
-// Jam dan tanggal demo, disamakan dengan mockup (Sabtu/Minggu 4 Okt 2026, 12.40 WIB).
-// Hari dan jam saat ini (menurut perangkat). Nama lama dipertahankan agar halaman tidak perlu diubah.
+// Nama lama dipertahankan agar pemakai helper tetap konsisten.
 const pad2 = (n: number) => String(n).padStart(2, '0');
-const sekarang = new Date();
 /** Tanggal lokal (yyyy-mm-dd) untuk hari ini. */
 export const hariIni = (now: Date = new Date()) =>
   `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
 
-export const DEMO_TODAY = hariIni(sekarang);
-export const DEMO_NOW = sekarang;
+export const DEMO_TODAY = () => hariIni();
+export const DEMO_NOW = () => new Date();
 
 /** Waktu singkat dari timestamp ISO, mis. "5 Okt, 08.10". */
 export const waktuLabel = (iso: string) =>
@@ -72,10 +70,10 @@ const AKTIF: RequestStage[] = ['menunggu', 'dipinjam'];
 
 export const endAt = (r: BookingRequest) => new Date(`${r.date}T${r.end}:00`);
 
-export const isLate = (r: BookingRequest, now: Date = DEMO_NOW) =>
+export const isLate = (r: BookingRequest, now: Date = DEMO_NOW()) =>
     r.stage === 'dipinjam' && endAt(r) < now;
 
-export function sisaWaktu(r: BookingRequest, now: Date = DEMO_NOW): string {
+export function sisaWaktu(r: BookingRequest, now: Date = DEMO_NOW()): string {
     const menit = Math.round((endAt(r).getTime() - now.getTime()) / 60000);
     if (menit <= 0) return 'Batas pengembalian sudah lewat';
     const jam = Math.floor(menit / 60);

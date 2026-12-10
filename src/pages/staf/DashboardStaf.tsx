@@ -14,7 +14,7 @@ export const DashboardStaf: FC = () => {
     const { facilities, requests, decideRequest, me, verifyAttachment } = useAppData();
     const menunggu = requests.filter((r) => r.stage === 'menunggu');
     const dipinjam = requests.filter((r) => r.stage === 'dipinjam');
-    const pengembalianHariIni = dipinjam.filter((r) => r.date === DEMO_TODAY);
+    const pengembalianHariIni = dipinjam.filter((r) => r.date === DEMO_TODAY());
     const terlambat = dipinjam.filter((r) => isLate(r));
 
     const stats = [
@@ -35,7 +35,7 @@ export const DashboardStaf: FC = () => {
         <div className="flex flex-col gap-6 px-4 pb-6">
         <PageHeader
             title={`${greeting()}, ${firstName(me.name)}`}
-            subtitle={formatTanggalPanjang(DEMO_TODAY)}
+            subtitle={formatTanggalPanjang(DEMO_TODAY())}
         />
 
         <div>
