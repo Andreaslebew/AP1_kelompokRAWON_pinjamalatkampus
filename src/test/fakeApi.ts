@@ -75,6 +75,29 @@ export function pasangFetch(options: { peminjaman?: PeminjamanDto[] } = {}) {
         return json(updated);
       }
 
+      const pengingat = path.match(/^\/peminjaman\/\d+\/pengingat$/);
+      if (pengingat && method === 'POST') return json({ ok: true });
+
+      const verifikasiPengembalian = path.match(/^\/peminjaman\/(\d+)\/verifikasi-pengembalian$/);
+      if (verifikasiPengembalian && method === 'POST') {
+        const [, id] = verifikasiPengembalian;
+        const index = peminjaman.findIndex((request) => request.id === Number(id));
+        if (index === -1) return json({ error: 'Permintaan tidak ditemukan.' }, 404);
+
+        const { kondisi } = JSON.parse(String(init?.body)) as { kondisi: 'baik' | 'rusak' | 'hilang' };
+        const updated: PeminjamanDto = {
+          ...peminjaman[index],
+          stage: 'dikembalikan',
+          pengembalian: {
+            status: 'terverifikasi',
+            kondisi,
+            tanggal: new Date().toISOString().slice(0, 10),
+          },
+        };
+        peminjaman = peminjaman.map((request, i) => (i === index ? updated : request));
+        return json(updated);
+      }
+
       const data: Record<string, unknown> = {
         '/unit': UNITS,
         '/sarana': FACILITIES,

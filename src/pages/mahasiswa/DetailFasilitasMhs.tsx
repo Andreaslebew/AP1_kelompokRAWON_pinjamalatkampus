@@ -5,7 +5,7 @@ import { Button, Card, FormField } from '../../components';
 import { SelectField } from '../../components/FormField/SelectField';
 import { FacilityIcon } from '../../components/FacilityIcon';
 import { IconTile } from '../../components/IconTile';
-import { NAMA_JENIS } from '../../components/LampiranList';
+import { NAMA_JENIS } from '../../lib/suratLabels';
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge';
 import { DEMO_TODAY, formatTanggal, rentangJam } from '../../lib/schedule';
 import { api, pesanError } from '../../services/api';

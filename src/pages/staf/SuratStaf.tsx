@@ -2,7 +2,7 @@ import { useState, type FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { PermohonanCard } from '../../components/PermohonanCard';
-import { NAMA_JENIS } from '../../components/LampiranList';
+import { NAMA_JENIS } from '../../lib/suratLabels';
 import { useAppData } from '../../store/useAppData';
 import type { StatusPermohonan } from '../../types';
 
