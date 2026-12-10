@@ -1,0 +1,34 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 9c060ee..ef42b19 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -18,7 +18,7 @@ jobs:
+       - name: Setup Node.js
+         uses: actions/setup-node@v4
+         with:
+-          node-version: 20
++          node-version: 22
+           cache: npm
+ 
+       - name: Install dependencies
+diff --git a/.nvmrc b/.nvmrc
+new file mode 100644
+index 0000000..2bd5a0a
+--- /dev/null
++++ b/.nvmrc
+@@ -0,0 +1 @@
++22
+diff --git a/package.json b/package.json
+index 420f46f..6f22a1a 100644
+--- a/package.json
++++ b/package.json
+@@ -3,6 +3,9 @@
+   "private": true,
+   "version": "0.0.0",
+   "type": "module",
++  "engines": {
++    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
++  },
+   "scripts": {
+     "dev": "vite",
+     "server": "tsx watch server/index.ts",
