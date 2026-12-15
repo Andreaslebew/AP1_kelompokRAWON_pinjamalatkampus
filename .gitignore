@@ -28,3 +28,6 @@ server/storage/
 *.db
 *.db-wal
 *.db-shm
+
+# Laporan PDF tugas lokal (tidak di-push ke GitHub)
+AP1_KelompokRAWON/*.pdf
