@@ -1,12 +1,16 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 export type Db = DatabaseSync;
 export type Param = SQLInputValue;
 
 export function applySchema(db: Db): void {
-  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  const localSchema = new URL('./schema.sql', import.meta.url);
+  const schemaPath = existsSync(localSchema)
+    ? localSchema
+    : path.resolve(process.cwd(), 'server/db/schema.sql');
+  db.exec(readFileSync(schemaPath, 'utf8'));
 }
 
 /** Membuka database (dan membuat skemanya bila belum ada). Pakai ':memory:' untuk pengujian. */

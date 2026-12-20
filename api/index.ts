@@ -24,5 +24,12 @@ function getHandler() {
 }
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
-  return getHandler()(req, res);
+  try {
+    return getHandler()(req, res);
+  } catch (error) {
+    console.error('API handler init error:', error);
+    const message = error instanceof Error ? error.message : 'Internal server error';
+    res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: message }));
+  }
 }
