@@ -1,8 +1,4 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApp } from '../server/app.ts';
-import { config as serverConfig } from '../server/config.ts';
-import { openDatabase, queryOne } from '../server/db/database.ts';
-import { seedDatabase } from '../server/db/seed.ts';
 
 export const config = {
   api: {
@@ -12,8 +8,15 @@ export const config = {
 
 let cachedHandler: ((req: IncomingMessage, res: ServerResponse) => void) | null = null;
 
-function getHandler() {
+async function getHandler() {
   if (!cachedHandler) {
+    const [{ createApp }, { config: serverConfig }, { openDatabase, queryOne }, { seedDatabase }] =
+      await Promise.all([
+        import('../server/app.ts'),
+        import('../server/config.ts'),
+        import('../server/db/database.ts'),
+        import('../server/db/seed.ts'),
+      ]);
     const db = openDatabase(serverConfig.dbPath);
     if (!queryOne(db, 'SELECT 1 FROM pengguna LIMIT 1')) {
       seedDatabase(db);
@@ -23,12 +26,13 @@ function getHandler() {
   return cachedHandler;
 }
 
-export default function handler(req: IncomingMessage, res: ServerResponse) {
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
-    return getHandler()(req, res);
+    const h = await getHandler();
+    return h(req, res);
   } catch (error) {
     console.error('API handler init error:', error);
-    const message = error instanceof Error ? error.message : 'Internal server error';
+    const message = error instanceof Error ? `${error.message}\n${error.stack ?? ''}` : 'Internal server error';
     res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ error: message }));
   }
