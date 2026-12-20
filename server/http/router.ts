@@ -68,7 +68,10 @@ async function bacaBody(req: IncomingMessage, batas: number): Promise<unknown> {
     if (total > batas) throw new HttpError(413, 'Ukuran data terlalu besar.');
     potongan.push(bagian as Buffer);
   }
-  if (total === 0) return undefined;
+  if (total === 0) {
+    const parsed = (req as IncomingMessage & { body?: unknown }).body;
+    return parsed === undefined ? undefined : parsed;
+  }
   try {
     return JSON.parse(Buffer.concat(potongan).toString('utf8'));
   } catch {
