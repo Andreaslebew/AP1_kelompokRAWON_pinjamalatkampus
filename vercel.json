@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/index.ts": {
-      "includeFiles": "server/db/schema.sql"
+      "includeFiles": "{api/_server.mjs,server/db/schema.sql}"
     }
   },
   "rewrites": [
