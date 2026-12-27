@@ -62,10 +62,11 @@ export const ProfilPage: FC = () => {
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+            aria-label="Keluar"
+            title="Keluar"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-red-600 p-2.5 text-white transition-colors hover:bg-red-700"
           >
-            <LogOut className="size-4" aria-hidden />
-            Keluar
+            <LogOut className="size-5" aria-hidden />
           </button>
         </div>
       </div>
