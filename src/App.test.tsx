@@ -27,7 +27,7 @@ describe('routing', () => {
 
   it('tanpa login, rute aplikasi dialihkan ke halaman login', async () => {
     tampilkan('/mahasiswa/beranda');
-    expect(await screen.findByText(/Halaman Login/, {}, { timeout: TIMEOUT })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Login' }, { timeout: TIMEOUT })).toBeInTheDocument();
   });
 
   it('rute / mengarahkan mahasiswa ke beranda', async () => {

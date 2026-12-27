@@ -83,7 +83,7 @@ export const LoginPage: React.FC = () => {
 
           {/* Form Login */}
           <div className="px-6 py-6">
-            <h2 className="text-base font-bold text-slate-900 text-center mb-5">Halaman Login</h2>
+            <h2 className="text-base font-bold text-slate-900 text-center mb-5">Login</h2>
 
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div>

@@ -27,7 +27,7 @@ describe('LoginPage', () => {
     renderLogin();
     expect(screen.getByAltText(/UBHINUS/i)).toBeInTheDocument();
     expect(screen.getByText('PEMINJAMAN SARANA DAN PRASARANA')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Halaman Login' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Login' })).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Kata sandi')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Masuk' })).toBeInTheDocument();
