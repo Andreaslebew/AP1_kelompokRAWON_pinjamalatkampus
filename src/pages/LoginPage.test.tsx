@@ -29,7 +29,7 @@ describe('LoginPage', () => {
     expect(screen.getByText('PEMINJAMAN SARANA DAN PRASARANA')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Login' })).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('Kata sandi')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Password')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Masuk' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Lupa password?' })).toBeInTheDocument();
   });
@@ -48,22 +48,22 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
 
-    const passwordInput = screen.getByPlaceholderText('Kata sandi');
+    const passwordInput = screen.getByPlaceholderText('Password');
     expect(passwordInput).toHaveAttribute('type', 'password');
 
     await user.type(passwordInput, 'rahasia123');
-    const toggleButton = screen.getByRole('button', { name: 'Tampilkan kata sandi' });
+    const toggleButton = screen.getByRole('button', { name: 'Tampilkan password' });
     expect(toggleButton).toHaveAttribute('aria-pressed', 'false');
 
     await user.click(toggleButton);
     expect(passwordInput).toHaveAttribute('type', 'text');
     expect(passwordInput).toHaveValue('rahasia123');
-    expect(screen.getByRole('button', { name: 'Sembunyikan kata sandi' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Sembunyikan password' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
 
-    await user.click(screen.getByRole('button', { name: 'Sembunyikan kata sandi' }));
+    await user.click(screen.getByRole('button', { name: 'Sembunyikan password' }));
     expect(passwordInput).toHaveAttribute('type', 'password');
   });
 
@@ -81,7 +81,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), 'user@gmail.com');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'rahasia123');
+    await user.type(screen.getByPlaceholderText('Password'), 'rahasia123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Email atau password salah.');
   });
@@ -98,7 +98,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '999999999');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'rahasia');
+    await user.type(screen.getByPlaceholderText('Password'), 'rahasia');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Email atau password salah.');
   });
@@ -107,7 +107,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '251111012@mhs.ubhinus.ac.id');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), '123');
+    await user.type(screen.getByPlaceholderText('Password'), '123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
   });
@@ -116,7 +116,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLogin();
     await user.type(screen.getByPlaceholderText('Email'), '251111012');
-    await user.type(screen.getByPlaceholderText('Kata sandi'), '123');
+    await user.type(screen.getByPlaceholderText('Password'), '123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByText('Halaman Beranda Mahasiswa')).toBeInTheDocument();
   });
@@ -128,7 +128,7 @@ describe('LoginPage', () => {
       screen.getByPlaceholderText('Email'),
       'admin.baa@ubhinus.ac.id',
     );
-    await user.type(screen.getByPlaceholderText('Kata sandi'), 'password123');
+    await user.type(screen.getByPlaceholderText('Password'), 'password123');
     await user.click(screen.getByRole('button', { name: 'Masuk' }));
     expect(screen.getByText('Halaman Dashboard Staf')).toBeInTheDocument();
   });

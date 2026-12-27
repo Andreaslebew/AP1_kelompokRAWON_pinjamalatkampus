@@ -124,7 +124,7 @@ export const LoginPage: React.FC = () => {
 
               <div>
                 <label htmlFor="login-password" className="sr-only">
-                  Kata sandi
+                  Password
                 </label>
                 <div
                   className={`flex items-center rounded-lg border bg-white shadow-xs transition focus-within:ring-2 ${
@@ -144,7 +144,7 @@ export const LoginPage: React.FC = () => {
                       setPassword(e.target.value);
                       if (passwordError) setPasswordError(null);
                     }}
-                    placeholder="Kata sandi"
+                    placeholder="Password"
                     autoComplete="current-password"
                     aria-invalid={Boolean(passwordError)}
                     aria-describedby={passwordError ? 'login-password-error' : undefined}
@@ -153,9 +153,9 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                     aria-pressed={showPassword}
-                    title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                     className="pr-3.5 pl-2 py-3 flex items-center justify-center text-slate-500 hover:text-slate-700 cursor-pointer"
                   >
                     {showPassword ? (
