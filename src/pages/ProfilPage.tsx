@@ -13,8 +13,6 @@ export const ProfilPage: FC = () => {
   const isStaf = location.pathname.startsWith('/staf');
   const namaPanggilan = isStaf ? 'STAF' : 'ANDREAN';
   const namaLengkap = isStaf ? 'STAF SARANA & PRASARANA' : 'ANDREAN SATRIA BAGASKARA';
-  const nomorIndukLabel = isStaf ? 'NIP / ID Staf' : 'NRP';
-  const nomorIndukValue = isStaf ? '199004152020' : '251111012';
   const roleLabel = isStaf ? 'Staf' : 'Mahasiswa';
   const emailKampus =
     session && session.role === (isStaf ? 'staf' : 'mahasiswa')
@@ -51,11 +49,6 @@ export const ProfilPage: FC = () => {
           <div>
             <p className="text-xs text-gray-500">Nama Lengkap</p>
             <p className="mt-0.5 text-sm font-bold text-gray-900">{namaLengkap}</p>
-          </div>
-
-          <div>
-            <p className="text-xs text-gray-500">{nomorIndukLabel}</p>
-            <p className="mt-0.5 text-sm font-bold text-gray-900">{nomorIndukValue}</p>
           </div>
 
           <div>

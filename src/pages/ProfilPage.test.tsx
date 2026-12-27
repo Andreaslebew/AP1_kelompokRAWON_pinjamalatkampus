@@ -27,7 +27,7 @@ describe('ProfilPage', () => {
     expect(screen.getByRole('heading', { name: 'ANDREAN' })).toBeInTheDocument();
     expect(screen.getByText('ANDREAN SATRIA BAGASKARA')).toBeInTheDocument();
     expect(screen.getByText('Mahasiswa')).toBeInTheDocument();
-    expect(screen.getByText('251111012')).toBeInTheDocument();
+    expect(screen.queryByText('NRP')).not.toBeInTheDocument();
     expect(screen.getByText('251111012@mhs.ubhinus.ac.id')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Keluar/i })).toBeInTheDocument();
   });
@@ -44,7 +44,7 @@ describe('ProfilPage', () => {
   it('menampilkan profil staf pada rute /staf/profil', () => {
     renderProfil('/staf/profil');
     expect(screen.getByText('Staf')).toBeInTheDocument();
-    expect(screen.getByText('NIP / ID Staf')).toBeInTheDocument();
+    expect(screen.queryByText('NIP / ID Staf')).not.toBeInTheDocument();
     expect(screen.getByText('staf@ubhinus.ac.id')).toBeInTheDocument();
   });
 
