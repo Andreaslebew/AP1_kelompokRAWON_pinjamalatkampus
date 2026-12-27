@@ -33,6 +33,29 @@ describe('LoginPage', () => {
     expect(screen.getByRole('button', { name: 'Masuk' })).toBeInTheDocument();
   });
 
+  it('dapat menampilkan dan menyembunyikan kata sandi yang dimasukkan', async () => {
+    const user = userEvent.setup();
+    renderLogin();
+
+    const passwordInput = screen.getByPlaceholderText('Kata sandi');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    await user.type(passwordInput, 'rahasia123');
+    const toggleButton = screen.getByRole('button', { name: 'Tampilkan kata sandi' });
+    expect(toggleButton).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(toggleButton);
+    expect(passwordInput).toHaveAttribute('type', 'text');
+    expect(passwordInput).toHaveValue('rahasia123');
+    expect(screen.getByRole('button', { name: 'Sembunyikan kata sandi' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Sembunyikan kata sandi' }));
+    expect(passwordInput).toHaveAttribute('type', 'password');
+  });
+
   it('menampilkan pesan error di bawah masing-masing kolom jika email dan password belum diisi', async () => {
     const user = userEvent.setup();
     renderLogin();

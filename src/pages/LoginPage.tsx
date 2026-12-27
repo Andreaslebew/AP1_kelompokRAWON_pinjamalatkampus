@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Lock, Unlock } from 'lucide-react';
+import { User, Eye, EyeOff } from 'lucide-react';
 import logoUbhinus from '../assets/logo-ubhinus.png';
 import { PhoneFrame } from '../components/layout/PhoneFrame';
 import { AUTH_STORAGE_KEY, type AuthSession } from '../utils/auth';
@@ -150,12 +150,14 @@ export const LoginPage: React.FC = () => {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    aria-pressed={showPassword}
+                    title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                     className="bg-slate-50 border-l border-slate-300 px-3.5 flex items-center justify-center text-slate-500 hover:text-slate-700 cursor-pointer"
                   >
                     {showPassword ? (
-                      <Unlock className="w-4 h-4" aria-hidden="true" />
+                      <EyeOff className="w-4 h-4" aria-hidden="true" />
                     ) : (
-                      <Lock className="w-4 h-4" aria-hidden="true" />
+                      <Eye className="w-4 h-4" aria-hidden="true" />
                     )}
                   </button>
                 </div>
