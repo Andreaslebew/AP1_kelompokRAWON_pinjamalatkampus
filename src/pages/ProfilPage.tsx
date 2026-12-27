@@ -58,7 +58,7 @@ export const ProfilPage: FC = () => {
         </div>
 
         {/* Tombol Keluar */}
-        <div className="flex justify-start px-5 py-4">
+        <div className="flex justify-start px-5 pt-10 pb-6">
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
@@ -85,7 +85,7 @@ export const ProfilPage: FC = () => {
             <p className="mt-1.5 text-sm text-gray-600">
               Anda perlu masuk kembali untuk mengakses akun Anda.
             </p>
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-6 flex justify-end gap-4">
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
