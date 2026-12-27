@@ -16,6 +16,7 @@ export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showForgotInfo, setShowForgotInfo] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
@@ -177,6 +178,25 @@ export const LoginPage: React.FC = () => {
               >
                 Masuk
               </button>
+
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowForgotInfo((prev) => !prev)}
+                  className="text-xs font-medium text-[#0d6efd] hover:underline cursor-pointer"
+                >
+                  Lupa password?
+                </button>
+              </div>
+
+              {showForgotInfo && (
+                <p
+                  role="status"
+                  className="rounded-md bg-blue-50 border border-blue-200 px-3 py-2 text-xs text-slate-700 text-center"
+                >
+                  Silakan hubungi admin atau BAA kampus untuk melakukan reset password akun Anda.
+                </p>
+              )}
             </form>
           </div>
         </div>

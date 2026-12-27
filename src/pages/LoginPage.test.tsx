@@ -31,6 +31,17 @@ describe('LoginPage', () => {
     expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Kata sandi')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Masuk' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Lupa password?' })).toBeInTheDocument();
+  });
+
+  it('menampilkan informasi bantuan saat tombol Lupa password? diklik', async () => {
+    const user = userEvent.setup();
+    renderLogin();
+
+    await user.click(screen.getByRole('button', { name: 'Lupa password?' }));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Silakan hubungi admin atau BAA kampus untuk melakukan reset password akun Anda.',
+    );
   });
 
   it('dapat menampilkan dan menyembunyikan kata sandi yang dimasukkan', async () => {
