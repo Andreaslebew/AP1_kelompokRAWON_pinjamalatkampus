@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Eye, EyeOff } from 'lucide-react';
+import { User, Lock, Eye, EyeOff } from 'lucide-react';
 import logoUbhinus from '../assets/logo-ubhinus.png';
 import { PhoneFrame } from '../components/layout/PhoneFrame';
 import { AUTH_STORAGE_KEY, type AuthSession } from '../utils/auth';
@@ -90,12 +90,15 @@ export const LoginPage: React.FC = () => {
                   Email
                 </label>
                 <div
-                  className={`flex items-stretch border rounded-md overflow-hidden focus-within:ring-2 bg-white ${
+                  className={`flex items-center rounded-lg border bg-white shadow-xs transition focus-within:ring-2 ${
                     emailError
                       ? 'border-red-500 focus-within:ring-red-200 focus-within:border-red-500'
-                      : 'border-slate-300 focus-within:ring-blue-500 focus-within:border-blue-500'
+                      : 'border-slate-200 focus-within:ring-blue-500/20 focus-within:border-blue-500'
                   }`}
                 >
+                  <div className="pl-3.5 flex items-center justify-center text-slate-500">
+                    <User className="w-4 h-4" aria-hidden="true" />
+                  </div>
                   <input
                     id="login-email"
                     type="email"
@@ -108,11 +111,8 @@ export const LoginPage: React.FC = () => {
                     autoComplete="email"
                     aria-invalid={Boolean(emailError)}
                     aria-describedby={emailError ? 'login-email-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                    className="w-full px-3 py-3 text-sm text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none"
                   />
-                  <div className="bg-slate-50 border-l border-slate-300 px-3.5 flex items-center justify-center text-slate-500">
-                    <User className="w-4 h-4" aria-hidden="true" />
-                  </div>
                 </div>
                 {emailError && (
                   <p id="login-email-error" role="alert" className="mt-1.5 text-xs text-red-600">
@@ -126,12 +126,15 @@ export const LoginPage: React.FC = () => {
                   Kata sandi
                 </label>
                 <div
-                  className={`flex items-stretch border rounded-md overflow-hidden focus-within:ring-2 bg-white ${
+                  className={`flex items-center rounded-lg border bg-white shadow-xs transition focus-within:ring-2 ${
                     passwordError
                       ? 'border-red-500 focus-within:ring-red-200 focus-within:border-red-500'
-                      : 'border-slate-300 focus-within:ring-blue-500 focus-within:border-blue-500'
+                      : 'border-slate-200 focus-within:ring-blue-500/20 focus-within:border-blue-500'
                   }`}
                 >
+                  <div className="pl-3.5 flex items-center justify-center text-slate-500">
+                    <Lock className="w-4 h-4" aria-hidden="true" />
+                  </div>
                   <input
                     id="login-password"
                     type={showPassword ? 'text' : 'password'}
@@ -144,7 +147,7 @@ export const LoginPage: React.FC = () => {
                     autoComplete="current-password"
                     aria-invalid={Boolean(passwordError)}
                     aria-describedby={passwordError ? 'login-password-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                    className="w-full px-3 py-3 text-sm text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none"
                   />
                   <button
                     type="button"
@@ -152,12 +155,12 @@ export const LoginPage: React.FC = () => {
                     aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                     aria-pressed={showPassword}
                     title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                    className="bg-slate-50 border-l border-slate-300 px-3.5 flex items-center justify-center text-slate-500 hover:text-slate-700 cursor-pointer"
+                    className="pr-3.5 pl-2 py-3 flex items-center justify-center text-slate-500 hover:text-slate-700 cursor-pointer"
                   >
                     {showPassword ? (
-                      <EyeOff className="w-4 h-4" aria-hidden="true" />
-                    ) : (
                       <Eye className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <EyeOff className="w-4 h-4" aria-hidden="true" />
                     )}
                   </button>
                 </div>
