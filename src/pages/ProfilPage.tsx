@@ -58,15 +58,14 @@ export const ProfilPage: FC = () => {
         </div>
 
         {/* Tombol Keluar */}
-        <div className="flex justify-start px-5 pt-10 pb-6">
+        <div className="flex justify-start px-5 py-4">
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            aria-label="Keluar"
-            title="Keluar"
-            className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-red-600 p-2.5 text-white transition-colors hover:bg-red-700"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
           >
-            <LogOut className="size-5" aria-hidden />
+            <LogOut className="size-4" aria-hidden />
+            Keluar
           </button>
         </div>
       </div>
@@ -85,7 +84,7 @@ export const ProfilPage: FC = () => {
             <p className="mt-1.5 text-sm text-gray-600">
               Anda perlu masuk kembali untuk mengakses akun Anda.
             </p>
-            <div className="mt-6 flex justify-end gap-4">
+            <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
